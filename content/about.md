@@ -57,6 +57,9 @@ columns = [ [
         "Nikhil Shanbhag", "Samik Krishnan", "Shrey Chaudhary", "Stanley Li", "Stephanie Yao",
         "Sushanth Sathish Kumar", "Theo Danial", "Tushar Gona", "Vignesh Nydhruva",
         "Viraj Aggarwal", "Wen Cao", "William Wu", "William Xu", "Ylann Bouis",
+    ] },
+    { title = "Advising", members = [
+        "Aditya Baireddy", "Andrew Huang", "Theo Danial", "Wen Cao"
     ] }
 ] ]
 +++
