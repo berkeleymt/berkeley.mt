@@ -141,7 +141,7 @@ function card(p) {
     <div class="flex gap-2">
       ${max > 0 ? `<div class="flex items-center rounded-lg border border-gray-300 text-sm">
         <button data-qty="${p.id}|-1" ${p.qty > 1 ? "" : "disabled"} class="w-8 h-full disabled:text-gray-300">−</button>
-        <span class="w-6 text-center">${p.qty}</span>
+        <input type="number" inputmode="numeric" data-qtyin="${p.id}" value="${p.qty}" min="1" max="${max}" aria-label="Quantity" class="w-10 text-center bg-transparent [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none">
         <button data-qty="${p.id}|1" ${p.qty < max ? "" : "disabled"} class="w-8 h-full disabled:text-gray-300">+</button>
       </div>` : ""}
       <button data-add="${p.id}" ${max > 0 ? "" : "disabled"}
@@ -161,7 +161,7 @@ function render() {
     ? items.map(i => `<li class="flex justify-between items-center gap-2">
         <span>${i.p.name}${i.size !== "One size" ? ` <span class="text-gray-500">(${i.size})</span>` : ""}</span>
         <span class="flex items-center gap-2 shrink-0">
-          <button data-dec="${i.p.id}|${i.size}" class="w-6 h-6 rounded border border-gray-300">−</button>${i.qty}
+          <button data-dec="${i.p.id}|${i.size}" class="w-6 h-6 rounded border border-gray-300">−</button><input type="number" inputmode="numeric" data-cartin="${i.p.id}|${i.size}" value="${i.qty}" min="0" max="${Math.min(MAX_QTY, i.qty + left(i.p, i.size))}" aria-label="Quantity" class="w-10 text-center bg-transparent [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none">
           <button data-inc="${i.p.id}|${i.size}" ${left(i.p, i.size) <= 0 || i.qty >= MAX_QTY ? "disabled" : ""} class="w-6 h-6 rounded border border-gray-300 disabled:text-gray-300">+</button>
           <span class="w-14 text-right">${money(i.qty * i.p.price)}</span>
           <button data-del="${i.p.id}|${i.size}" aria-label="Remove" class="text-gray-400 hover:text-rose-600"><i class="bi bi-trash3"></i></button></span></li>`).join("")
@@ -231,6 +231,13 @@ try {
 } catch {}
 addEventListener("pageshow", () => { const b = document.getElementById("checkout"); b.textContent = "Checkout"; render(); });
 document.querySelectorAll("input[name=delivery], #sort").forEach(r => r.addEventListener("change", render));
+document.addEventListener("change", e => {
+  const t = e.target, n = Math.floor(+t.value) || 0;
+  if (t.dataset.qtyin) find(t.dataset.qtyin).qty = Math.max(1, n);
+  else if (t.dataset.cartin) { const c = cart[t.dataset.cartin]; c.qty = Math.max(0, Math.min(n, c.qty + left(c.p, c.size), MAX_QTY)); }
+  else return;
+  render();
+});
 render();
 fetch(STORE_API + "/stock").then(r => r.json()).then(d => { applyStock(d); render(); }).catch(() => {});
 </script>
