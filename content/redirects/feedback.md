@@ -7,5 +7,5 @@ template = "redirect.html"
 aliases = ["/feedback"]
 
 # The page to redirect to
-extra.url = "https://docs.google.com/forms/d/e/1FAIpQLScNmoWo_kKHYp3UPO0wWmzmRHZBGx_FhocxVLlXYj0QyV84Rg/viewform"
+extra.url = "https://docs.google.com/forms/d/e/1FAIpQLScyRt-2GfX2NLJdE_YFLCWckub8n-wZlHJ9MLk7cPDtavbN-Q/viewform"
 +++
