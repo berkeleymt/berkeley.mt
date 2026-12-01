@@ -84,7 +84,7 @@
 </head>
 
 <body>
-  <div class="max-w-4xl min-h-screen p-4 md:p-8 mx-auto flex flex-col gap-8">
+  <div class="{% block width %}max-w-4xl{% endblock %} min-h-screen p-4 md:p-8 mx-auto flex flex-col gap-8">
     {% block header %}
     <div id="mobile-menu" class="md:hidden hidden fixed inset-x-0 top-0 bg-white z-50 border-b shadow-lg">
       <div class="flex justify-between items-center p-4">
