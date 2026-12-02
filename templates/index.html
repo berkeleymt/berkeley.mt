@@ -159,6 +159,7 @@
 <p class="text-gray-500 text-center text-base">{{ tier.title }}</p>
 <div class="{{ tier.div_class }}">
   {% for sponsor in tier.sponsors %}
+  {% if sponsor.row_break %}<div class="basis-full h-3 lg:hidden"></div>{% endif %}
   <a href="{{ sponsor.href }}">
     <img src="{{ sponsor.src }}" alt="{{ sponsor.alt }}" loading="lazy" class="{{ sponsor.img_class | default(value=tier.img_class) }}">
   </a>
