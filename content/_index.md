@@ -44,15 +44,16 @@ sponsors = [
 
 [[extra.sponsor_tiers]]
 title = "Friends of BMT"
-div_class = "grid grid-cols-[repeat(3,auto)] justify-center items-center gap-x-6 gap-y-3 lg:flex lg:flex-wrap lg:justify-center lg:gap-x-12 lg:gap-y-4"
-img_class = "w-20 h-10 object-contain lg:w-auto lg:h-auto lg:max-w-24 lg:max-h-12"
+div_class = "flex flex-wrap justify-center items-center gap-x-[min(1.5rem,calc((100vw_-_19rem)/3))] lg:gap-x-12 lg:gap-y-4"
+img_class = "w-auto h-auto max-w-20 max-h-10 lg:max-w-24 lg:max-h-12"
 sponsors = [
+  { alt = "SC Math Competition", src = "assets/sponsors/scmc.png", href = "https://sites.google.com/usc.edu/scmathcompetition/home" },
+  { alt = "Caltech Math Meet", src = "assets/sponsors/cmm.png", href = "https://caltechmathmeet.org/" },
+  { alt = "Los Angeles Math Tournament", src = "assets/sponsors/lamt.png", href = "https://lamt.net/" },
+  { alt = "HMMT", src = "assets/sponsors/hmmt.png", href = "https://hmmt.org/", row_break = true },
   { alt = "Mustang Math", src = "assets/sponsors/mmt.png", href = "https://mustangmath.com/" },
-  { alt = "HMMT", src = "assets/sponsors/hmmt.png", href = "https://hmmt.org/" },
   { alt = "Stanford Math Tournament", src = "assets/sponsors/smt.png", href = "https://www.stanfordmathtournament.com/" },
   { alt = "Carnegie Mellon Informatics and Mathematics Competition", src = "assets/sponsors/cmimc.png", href = "https://cmimc.math.cmu.edu/" },
-  { alt = "Los Angeles Math Tournament", src = "assets/sponsors/lamt.png", href = "https://lamt.net/" },
-  { alt = "Caltech Math Meet", src = "assets/sponsors/cmm.png", href = "https://caltechmathmeet.org/" },
 ]
 +++
 
