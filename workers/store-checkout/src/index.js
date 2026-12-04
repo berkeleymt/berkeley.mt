@@ -16,6 +16,7 @@ const CATALOG = {
   "bmt-2023-mint": shirt("BMT 2023 Mint Shirt", [...SIZES, "3XL"]),
   "bmmt-2023-purple": shirt("BmMT 2023 Purple Shirt"),
   "bmmt-2023-teal": shirt("BmMT 2023 Teal Shirt"),
+  "bmt-2022-sky": shirt("BMT 2022 Sky Blue Shirt"),
   "tote-bmmt-2026": { name: "BmMT 2026 Tote Bag", price: 1200, sizes: ["One size"] },
 };
 const isShirt = id => id !== "mystery" && !id.startsWith("tote-");

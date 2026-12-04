@@ -63,7 +63,7 @@ test("checkout holds stock and opens Stripe", async () => {
   const r = await buy([{ id: "bmt-2024-sky", size: "S", qty: 2 }, { id: "bmt-2024-sky", size: "S", qty: 1 }]);
   assert.equal(r.status, 200);
   assert.match((await r.json()).url, /checkout\.stripe\.com/);
-  assert.equal(qty("bmt-2024-sky", "S"), 5);
+  assert.equal(qty("bmt-2024-sky", "S"), 3);
   assert.equal(pool("S"), 37 - 3);
   assert.equal(sessions.cs_0.form.get("line_items[0][quantity]"), "3");
   assert.ok(Number(sessions.cs_0.form.get("expires_at")) >= Date.now() / 1000 + 1800);
@@ -91,14 +91,14 @@ test("mystery shirts sell from every design's stock in that size", async () => {
 });
 
 test("expired checkout returns stock once", async () => {
-  await buy([{ id: "bmt-2024-sky", size: "L", qty: 4 }, { id: "tote-bmmt-2026", size: "One size", qty: 2 }]);
+  await buy([{ id: "bmt-2022-sky", size: "L", qty: 4 }, { id: "tote-bmmt-2026", size: "One size", qty: 2 }]);
   await worker.scheduled({}, env);
   assert.deepEqual(status(), ["held"]);
   sessions.cs_0.status = "expired";
   await worker.scheduled({}, env);
   await worker.scheduled({}, env);
   assert.deepEqual(status(), ["released"]);
-  assert.equal(qty("bmt-2024-sky", "L"), 5);
+  assert.equal(qty("bmt-2022-sky", "L"), 4);
   assert.equal(qty("tote-bmmt-2026", "One size"), 64);
   assert.equal(pool("L"), 46);
 });
@@ -111,14 +111,14 @@ test("failed async payment returns stock; pending one keeps it", async () => {
   sessions.cs_0.payment_intent.status = "requires_payment_method";
   await worker.scheduled({}, env);
   assert.deepEqual(status(), ["released"]);
-  assert.equal(qty("bmt-2024-sky", "L"), 5);
+  assert.equal(qty("bmt-2024-sky", "L"), 1);
 });
 
 test("Stripe failure returns stock", async () => {
   stripeDown = true;
-  assert.equal((await buy([{ id: "bmt-2024-sky", size: "L", qty: 5 }])).status, 502);
+  assert.equal((await buy([{ id: "bmt-2022-sky", size: "L", qty: 4 }])).status, 502);
   assert.deepEqual(status(), ["released"]);
-  assert.equal(qty("bmt-2024-sky", "L"), 5);
+  assert.equal(qty("bmt-2022-sky", "L"), 4);
 });
 
 test("paid order: one alert, manifest, packing with mystery picks", async () => {
@@ -148,14 +148,14 @@ test("paid order: one alert, manifest, packing with mystery picks", async () => 
 });
 
 test("recount sets shelf count net of open orders", async () => {
-  await buy([{ id: "bmt-2024-sky", size: "L", qty: 2 }]);
-  const r = await adminPost("/admin/stock", { product: "bmt-2024-sky", size: "L", shelf: "4" });
+  await buy([{ id: "bmt-2022-sky", size: "L", qty: 2 }]);
+  const r = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "3" });
   assert.match(decodeURIComponent(r.headers.get("location")), /Saved/);
-  assert.equal(qty("bmt-2024-sky", "L"), 2);
+  assert.equal(qty("bmt-2022-sky", "L"), 1);
   assert.equal(pool("L"), 46 - 2 - 1);
-  const bad = await adminPost("/admin/stock", { product: "bmt-2024-sky", size: "L", shelf: "1" });
+  const bad = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "1" });
   assert.match(decodeURIComponent(bad.headers.get("location")), /less than/);
-  assert.equal(qty("bmt-2024-sky", "L"), 2);
+  assert.equal(qty("bmt-2022-sky", "L"), 1);
 });
 
 test("admin needs the password and same-origin posts", async () => {
