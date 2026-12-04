@@ -96,7 +96,7 @@ below:
 | 11:15 AM – 12:15 PM    | Break                      |
 | 12:15 – 2:00 PM        | Guts                       |
 | 2:00 – 3:00 PM         | Activities                 |
-| 3:00 – 4:00 PM         | Closing Ceremony            |
+| 3:00 – 4:00 PM         | Closing Ceremony           |
 
 **Ceremonies on YouTube.** The Opening and Closing Ceremonies will be streamed on
 our [YouTube channel](https://berkeley.mt/youtube). Everyone is welcome to
@@ -128,8 +128,7 @@ be eligible for any honorable mentions. See our
 **Updates on live.berkeley.mt.** On the day of the event, we will post
 announcements and schedule changes on
 [live.berkeley.mt](https://live.berkeley.mt/?lp). Coaches and parents can follow
-the event there, and students should check it as a backup if they cannot access
-Zoom.
+the event there.
 
 ### Entering Answers on ContestDojo
 
