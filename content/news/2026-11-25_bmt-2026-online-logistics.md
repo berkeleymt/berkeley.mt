@@ -95,18 +95,25 @@ below:
 | 2:00 – 3:00 PM         | Activities and Tiebreakers |
 | 3:00 – 4:00 PM         | Awards Ceremony            |
 
-The Opening and Awards Ceremonies will be streamed on our
-[YouTube channel](https://berkeley.mt/youtube), and everyone is welcome to
+**Ceremonies on YouTube.** The Opening and Awards Ceremonies will be streamed on
+our [YouTube channel](https://berkeley.mt/youtube). Everyone is welcome to
 watch, including coaches, parents, and other spectators.
 
-The testing rounds will take place on [Zoom], a video conferencing software.
-Students should download Zoom prior to the event, and will receive instructions
-for joining Zoom before tests start.
+**Tests on ContestDojo.** Students take the General, Focus, and Guts Rounds on
+[ContestDojo], where they view problems, submit answers, and work with their
+team on the Guts Round.
 
-Zoom is used only for proctoring, so coaches and parents should not join the
-Zoom meeting. On the day of the event, they can follow announcements and
-schedule changes on [live.berkeley.mt](https://live.berkeley.mt/?lp). Students
-who cannot access Zoom can also check live.berkeley.mt for updates.
+- Make sure every student can log in before the event. Students registered by a
+  coach received an email with their sign-in details. For login trouble or if
+  you can't find the BMT 2026 Online event, try Forgot Password or email
+  <team@berkeley.mt>.
+- Sample tests are open on ContestDojo now. We highly encourage students to try
+  them beforehand; a brief guide will also be shown at the Opening Ceremony.
+
+**Proctoring on Zoom.** Students keep [Zoom] open with their camera on during
+all testing rounds. Zoom is used only for proctoring, so coaches and parents
+should not join. Students should download Zoom before the event and will receive
+instructions for joining before tests start.
 
 {% alert(title="Camera Requirement for Awards Eligibility", status="info") %}
 Cameras are required for each student. Students must show their hands and their
@@ -114,20 +121,11 @@ phone on the camera screen. Those without cameras during the competition will
 not be eligible for awards, including honorable mentions.
 {% end %}
 
-The General, Focus, and Guts Rounds will be taken on the [ContestDojo] platform.
-Students will use the platform to view problems, submit answers, as well as
-collaborate with their teams on the Guts Round.
-
-All students should ensure that they can login to ContestDojo prior to the
-event. If students were registered by a coach, they have received an email
-containing their sign-in details. If students are having trouble logging in or
-locating the BMT 2026 Online event, please try the Forgot Password function, or
-email <team@berkeley.mt> for assistance.
-
-Sample Individual, Team, and Guts Rounds are now open on ContestDojo for
-students to familiarize themselves with the platform. A brief guide on how to use the site will also be
-shown during the opening ceremony, though we highly encourage students to try
-the sample tests beforehand to ensure a smooth process.
+**Updates on live.berkeley.mt.** On the day of the event, we will post
+announcements and schedule changes on
+[live.berkeley.mt](https://live.berkeley.mt/?lp). Coaches and parents can follow
+the event there, and students should check it as a backup if they cannot access
+Zoom.
 
 ### Entering Answers on ContestDojo
 
