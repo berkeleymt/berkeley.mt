@@ -145,46 +145,6 @@ the Focus Test combinations would.
 The asynchronous Power Round will not be counted towards the overall team score;
 we will have a separate ranking category for the Power Round.
 
-### Tiebreakers
-
-A tiebreaking procedure is employed for top awards for each test. Ties are not
-broken for honorable mentions or calculating overall team scores.
-
-Our automatic tiebreaker policy works as follows:
-
-1. First, problems are ordered from **hardest** to **easiest**, based on the
-   number of correct submissions.
-1. The _n_-th hardest problem is assigned a **tiebreaking value** of
-   2<sup>−*n*</sup>. For example, the hardest problem will have a tiebreaking
-   value of ½, the second hardest problem will have a tiebreaking value of ¼, et
-   cetera.
-1. Each student's **tiebreaking index** is calculated as the sum of their
-   original score and the tiebreaker values of the problems that they correctly
-   answered.
-1. Students are ordered by their tiebreaking index, determining their tiebroken
-   rank.
-
-In simpler terms, among those tied for the same score, whoever solved the
-hardest problem is placed the highest, followed by the one who solved the next
-hardest, and so on.
-
-### Additional Tiebreaker Procedure
-
-If a tie remains on the Individual Round after the preceding automatic
-tiebreaking procedure --- i.e., if two students correctly answered precisely the
-same set of problems, then those students will participate in an additional
-Tiebreaker Round. Ties that remain on the Power Round or Guts Round will not be
-tiebroken.
-
-This 15-minute test will consist of either three (for the Focus Tests) or five
-(for the General Test) questions, and be scored primarily on correctness and
-secondarily on submission time; i.e. an earlier submission will be worth more
-than a later one with the same number of correct answers, but less than a later
-one with more correct answers.
-
-Students may submit multiple times within the duration of the test, but only the
-last submission will be considered.
-
 ### Round & Scoring Summary
 
 <table>
