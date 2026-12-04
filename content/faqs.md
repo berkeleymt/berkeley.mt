@@ -396,10 +396,9 @@ move you and any seats you've already paid for.
 <details>
 <summary>Are there awards for the online tournament?</summary>
 
-For online tournaments, the top 50% receive Honorable Mention, the top 25%
-receive Distinguished Honorable Mention, and the top 10% are additionally
-recognized. All participants receive a participation certificate. There are no
-physical awards for online tournaments.
+For online tournaments, the top 50% receive Honorable Mention and the top 25%
+receive Distinguished Honorable Mention. All participants receive a
+participation certificate. There are no physical awards for online tournaments.
 
 </details>
 
@@ -451,9 +450,9 @@ score, email <team@berkeley.mt>.
 <details>
 <summary>How are awards handled?</summary>
 
-For each individual test, Honorable Mention is awarded to the top 50%,
-Distinguished Honorable Mention to the top 20%, and the top 10 scorers are
-recognized. For team rounds and overall team scores, the top 10 teams are
+For in-person tournaments, for each individual test, Honorable Mention is
+awarded to the top 50%, Distinguished Honorable Mention to the top 20%, High
+Distinction to approximately the top 4% and the top 1% of scorers are
 recognized.
 
 For in-person tournaments, awards are physically presented at the closing
