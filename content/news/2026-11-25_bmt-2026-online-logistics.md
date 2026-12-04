@@ -114,7 +114,7 @@ all testing rounds. Zoom is used only for proctoring, so coaches and parents
 should not join. Students should download Zoom before the event and will receive
 instructions for joining before tests start.
 
-{% alert(title="Camera Requirement for Awards Eligibility", status="info") %}
+{% alert(title="Camera Requirement", status="info") %}
 Cameras are required for each student. Students must show their hands and their
 phone on the camera screen. Those without cameras during the competition will
 not be eligible for awards, including honorable mentions.
