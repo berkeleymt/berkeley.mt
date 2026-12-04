@@ -95,10 +95,15 @@ below:
 | 2:00 – 3:00 PM         | Activities and Tiebreakers |
 | 3:00 – 4:00 PM         | Awards Ceremony            |
 
-The entirety of the event, including the Opening and Awards ceremonies, as well
-as the testing rounds, will take place on [Zoom], video conferencing software.
+The Opening Ceremony will be streamed on our
+[YouTube channel](https://berkeley.mt/youtube). The rest of the event, including
+the Awards Ceremony and the testing rounds, will take place on [Zoom], video
+conferencing software.
 Students should download the Zoom software to their computer prior to the event.
 The Zoom meeting link will be sent to students before the live event.
+
+On the day of the event, check [live.berkeley.mt](https://live.berkeley.mt/?lp)
+for schedule updates and announcements, including if you cannot access Zoom.
 
 {% alert(title="Camera Requirement for Awards Eligibility", status="info") %}
 Cameras are required for each student. Students must show their hands and their
