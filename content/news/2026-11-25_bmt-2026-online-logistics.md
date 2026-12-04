@@ -99,9 +99,8 @@ below:
 our [YouTube channel](https://berkeley.mt/youtube). Everyone is welcome to
 watch, including coaches, parents, and other spectators.
 
-**Tests on ContestDojo.** Students take the General, Focus, and Guts Rounds on
-[ContestDojo], where they view problems, submit answers, and work with their
-team on the Guts Round.
+**Tests on ContestDojo.** Students take the Individual Round and Guts Round on
+[ContestDojo].
 
 - Make sure every student can log in before the event. Students registered by a
   coach received an email with their sign-in details. For login trouble or if
