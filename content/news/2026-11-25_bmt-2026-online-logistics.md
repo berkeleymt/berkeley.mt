@@ -117,7 +117,7 @@ instructions for joining before tests start.
 {% alert(title="Camera Requirement", status="info") %}
 Cameras are required for each student. Students must show their hands and their
 phone on the camera screen. Those without cameras during the competition will
-not be eligible for awards, including honorable mentions.
+not be eligible for any honorable mentions.
 {% end %}
 
 **Updates on live.berkeley.mt.** On the day of the event, we will post
@@ -194,8 +194,9 @@ start due to not having a signed waiver.
 ## Awards
 
 Top-scoring individuals and teams will be announced at the Closing Ceremony from
-3:00 – 4:00 PM. For BMT Online, we will provide an official ranking as well as
-certificates for top-scoring teams.
+3:00 – 4:00 PM. For BMT Online, the top 50% receive Honorable Mention and the
+top 25% receive Distinguished Honorable Mention. All participants receive a
+participation certificate. There are no physical awards for online tournaments.
 
 ## Frequently Asked Questions
 
