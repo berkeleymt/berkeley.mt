@@ -118,9 +118,11 @@ should not join. Students should download Zoom before the event and will receive
 instructions for joining before tests start.
 
 {% alert(title="Camera Requirement", status="info") %}
-Cameras are required for each student. Students must show their hands and their
-phone on the camera screen. Those without cameras during the competition will
-not be eligible for any honorable mentions.
+Cameras are required for each student. Your camera must show your face, hands,
+and workspace at all times, and your microphone must stay on and unmuted unless
+a proctor says otherwise. Those without cameras during the competition will not
+be eligible for any honorable mentions. See our
+[Code of Conduct](/assets/code-of-conduct.pdf) for all online testing rules.
 {% end %}
 
 **Updates on live.berkeley.mt.** On the day of the event, we will post
@@ -176,7 +178,7 @@ before the event. Key rules for online events:
 - **Permitted tools only.** Pencils, erasers, blank scratch paper, rulers, and
   compasses are permitted, and you may print the questions. Protractors,
   calculators, and graph paper are prohibited.
-- **Stay verifiable.** Keep your camera on and in frame, stay in the testing
+- **Stay verifiable.** Keep your camera and microphone on, stay in the testing
   window, report disconnects to a proctor right away, and respond to proctor
   requests.
 - **Keep exam content private.** Do not share exam content, screenshots, or
