@@ -93,9 +93,9 @@ below:
 | 11:15 AM – 12:15 PM    | Break                      |
 | 12:15 – 2:00 PM        | Guts                       |
 | 2:00 – 3:00 PM         | Activities                 |
-| 3:00 – 4:00 PM         | Awards Ceremony            |
+| 3:00 – 4:00 PM         | Closing Ceremony            |
 
-**Ceremonies on YouTube.** The Opening and Awards Ceremonies will be streamed on
+**Ceremonies on YouTube.** The Opening and Closing Ceremonies will be streamed on
 our [YouTube channel](https://berkeley.mt/youtube). Everyone is welcome to
 watch, including coaches, parents, and other spectators.
 
@@ -193,7 +193,7 @@ start due to not having a signed waiver.
 
 ## Awards
 
-Top-scoring individuals and teams will be announced at the Awards Ceremony from
+Top-scoring individuals and teams will be announced at the Closing Ceremony from
 3:00 – 4:00 PM. For BMT Online, we will provide an official ranking as well as
 certificates for top-scoring teams.
 
@@ -208,7 +208,7 @@ student accounts; no further action is required from coaches on the day of the
 event. As long as all of your students are successfully registered (placed on a
 team and their waivers are signed), then you are all set! Everyone, including
 coaches, parents, and other spectators, is welcome to watch the Opening and
-Awards Ceremonies on our [YouTube channel](https://berkeley.mt/youtube), and
+Closing Ceremonies on our [YouTube channel](https://berkeley.mt/youtube), and
 coaches and parents can follow the rest of the event on
 [live.berkeley.mt](https://live.berkeley.mt/?lp).
 

@@ -145,29 +145,6 @@ the Focus Test combinations would.
 The asynchronous Power Round will not be counted towards the overall team score;
 we will have a separate ranking category for the Power Round.
 
-### Tiebreakers
-
-A tiebreaking procedure is employed for top awards for each test. Ties are not
-broken for honorable mentions or calculating overall team scores.
-
-Our automatic tiebreaker policy works as follows:
-
-1. First, problems are ordered from **hardest** to **easiest**, based on the
-   number of correct submissions.
-1. The _n_-th hardest problem is assigned a **tiebreaking value** of
-   2<sup>−*n*</sup>. For example, the hardest problem will have a tiebreaking
-   value of ½, the second hardest problem will have a tiebreaking value of ¼, et
-   cetera.
-1. Each student's **tiebreaking index** is calculated as the sum of their
-   original score and the tiebreaker values of the problems that they correctly
-   answered.
-1. Students are ordered by their tiebreaking index, determining their tiebroken
-   rank.
-
-In simpler terms, among those tied for the same score, whoever solved the
-hardest problem is placed the highest, followed by the one who solved the next
-hardest, and so on.
-
 ### Round & Scoring Summary
 
 <table>
