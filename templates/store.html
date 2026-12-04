@@ -158,14 +158,14 @@ function card(p) {
     ${p.blurb ? `<p class="text-sm text-gray-600">${p.blurb}</p>` : ""}
     ${sizes.length > 1 ? `<div class="flex flex-wrap gap-1.5">${btns}</div>` : ""}
     <p class="text-xs text-gray-500 h-4">${sizes.length === 1 ? left(p, sizes[0]) + " left" : sel ? (n <= 5 ? `Only ${n} left in ${sel}` : `${n} left in ${sel}`) : "Select a size"}</p>
-    <div class="flex gap-2">
-      ${max > 0 ? `<div class="flex items-center rounded-lg border border-gray-300 text-sm">
-        <button data-qty="${p.id}|-1" ${p.qty > 1 ? "" : "disabled"} class="w-8 h-full disabled:text-gray-300">−</button>
-        <input type="number" inputmode="numeric" data-qtyin="${p.id}" value="${p.qty}" min="1" max="${max}" aria-label="Quantity" class="w-10 text-center bg-transparent [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none">
-        <button data-qty="${p.id}|1" ${p.qty < max ? "" : "disabled"} class="w-8 h-full disabled:text-gray-300">+</button>
+    <div class="flex flex-wrap gap-2">
+      ${max > 0 ? `<div class="flex shrink-0 items-center rounded-lg border border-gray-300 text-sm">
+        <button data-qty="${p.id}|-1" ${p.qty > 1 ? "" : "disabled"} class="w-7 h-full disabled:text-gray-300">−</button>
+        <input type="number" inputmode="numeric" data-qtyin="${p.id}" value="${p.qty}" min="1" max="${max}" aria-label="Quantity" class="w-8 text-center bg-transparent [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none">
+        <button data-qty="${p.id}|1" ${p.qty < max ? "" : "disabled"} class="w-7 h-full disabled:text-gray-300">+</button>
       </div>` : ""}
       <button data-add="${p.id}" ${max > 0 ? "" : "disabled"}
-        class="flex-1 rounded border-2 border-teal-500 bg-white text-teal-700 text-sm font-medium px-3 py-1.5 whitespace-nowrap hover:bg-teal-50 transition-colors disabled:border-gray-200 disabled:text-gray-400 disabled:bg-white">Add to cart</button>
+        class="flex-1 rounded border-2 border-teal-500 bg-white text-teal-700 text-sm font-medium px-2.5 py-1.5 whitespace-nowrap hover:bg-teal-50 transition-colors disabled:border-gray-200 disabled:text-gray-400 disabled:bg-white">Add to cart</button>
     </div>
   </div>`;
 }
