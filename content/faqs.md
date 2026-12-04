@@ -450,18 +450,9 @@ score, email <team@berkeley.mt>.
 <details>
 <summary>How are awards handled?</summary>
 
-For each individual test (General and each focus test), the top 50% receive
-Honorable Mention and the top 20% receive Distinguished Honorable Mention. About
-the top 4% receive High Distinction and a medal, and about the top 1% also
-receive a place plaque.
-
-For the Power and Guts rounds, the top 50% of teams receive Honorable Mention,
-the top 20% receive Distinguished Honorable Mention, and about the top 4%
-receive High Distinction. About the top 1% of teams receive a place plaque and
-a medal for each team member.
-
-For overall team scores, about the top 4% of teams receive a plaque and a medal
-for each team member.
+For each individual test, Honorable Mention is awarded to the top 50%,
+Distinguished Honorable Mention to the top 20%, High Distinction to
+approximately the top 4% and the top 1% of scorers are recognized.
 
 For in-person tournaments, awards are physically presented at the closing
 ceremony. For online tournaments, all participants receive a participation
