@@ -450,9 +450,10 @@ score, email <team@berkeley.mt>.
 <details>
 <summary>How are awards handled?</summary>
 
-For each individual test, Honorable Mention is awarded to the top 50%,
-Distinguished Honorable Mention to the top 20%, High Distinction to
-approximately the top 4% and the top 1% of scorers are recognized.
+For in-person tournaments, for each individual test, Honorable Mention is
+awarded to the top 50%, Distinguished Honorable Mention to the top 20%, High
+Distinction to approximately the top 4% and the top 1% of scorers are
+recognized.
 
 For in-person tournaments, awards are physically presented at the closing
 ceremony. For online tournaments, all participants receive a participation
