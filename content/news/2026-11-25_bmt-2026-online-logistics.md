@@ -96,14 +96,15 @@ below:
 | 3:00 – 4:00 PM         | Awards Ceremony            |
 
 The Opening and Awards Ceremonies will be streamed on our
-[YouTube channel](https://berkeley.mt/youtube), and everyone is welcome to
-watch. The testing rounds will take place on [Zoom], video conferencing
+[YouTube channel](https://berkeley.mt/youtube). Everyone is welcome to watch,
+including students, coaches, parents, and other spectators. The testing rounds will take place on [Zoom], video conferencing
 software.
 Students should download the Zoom software to their computer prior to the event.
 The Zoom meeting link will be sent to students before the live event.
 
 On the day of the event, check [live.berkeley.mt](https://live.berkeley.mt/?lp)
-for schedule updates and announcements, including if you cannot access Zoom.
+for schedule updates, announcements, and where to join activities, including if
+you cannot access Zoom.
 
 {% alert(title="Camera Requirement for Awards Eligibility", status="info") %}
 Cameras are required for each student. Students must show their hands and their
@@ -196,9 +197,9 @@ See our [FAQ Page](/faqs/) for answers to common questions about registration, e
 Coaches/parents should help their students log into Zoom and their ContestDojo
 student accounts; no further action is required from coaches on the day of the
 event. As long as all of your students are successfully registered (placed on a
-team and their waivers are signed), then you are all set! Coaches and parents
-are welcome to watch the Opening and Awards Ceremonies on our
-[YouTube channel](https://berkeley.mt/youtube).
+team and their waivers are signed), then you are all set! Everyone, including
+coaches, parents, and other spectators, is welcome to watch the Opening and
+Awards Ceremonies on our [YouTube channel](https://berkeley.mt/youtube).
 
 ### Will students be penalized for not attending the Opening Ceremony?
 
