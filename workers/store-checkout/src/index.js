@@ -2,15 +2,20 @@
 // Prices live here so the browser can't change them. Stock lives in D1 (schema.sql).
 // Secrets: STRIPE_API_KEY, ADMIN_PASSWORD. Optional order emails: RESEND_API_KEY, ALERT_TO, ALERT_FROM.
 
-const SIZES = ["XS", "S", "M", "L", "XL", "2XL"];
+const SIZES = ["S", "M", "L", "XL", "2XL"];
+const shirt = (name, sizes = SIZES) => ({ name, price: 900, sizes });
 const CATALOG = {
-  "mystery": { name: "Mystery Shirt", price: 800, sizes: SIZES },
-  "bmmt-2026": { name: "BmMT 2026 Shirt", price: 900, sizes: SIZES },
-  "bmt-2025": { name: "BMT 2025 Shirt", price: 900, sizes: SIZES },
-  "bmmt-2025": { name: "BmMT 2025 Shirt", price: 900, sizes: SIZES },
-  "bmt-2024": { name: "BMT 2024 Shirt", price: 900, sizes: SIZES },
-  "bmmt-2024": { name: "BmMT 2024 Shirt", price: 900, sizes: SIZES },
-  "bmt-2023": { name: "BMT 2023 Shirt", price: 900, sizes: SIZES },
+  "mystery": { name: "Mystery Shirt", price: 800, sizes: [...SIZES, "3XL"] },
+  "bmmt-2026-aquatic": shirt("BmMT 2026 Aquatic Shirt"),
+  "bmmt-2025-violet": shirt("BmMT 2025 Violet Shirt"),
+  "bmmt-2025-blackberry": shirt("BmMT 2025 Blackberry Shirt"),
+  "bmt-2024-sky": shirt("BMT 2024 Sky Shirt"),
+  "bmt-2024-charcoal": shirt("BMT 2024 Charcoal Shirt"),
+  "bmmt-2024-denim": shirt("BmMT 2024 Denim Shirt"),
+  "bmt-2023-dark-blue": shirt("BMT 2023 Dark Blue Shirt"),
+  "bmt-2023-mint": shirt("BMT 2023 Mint Shirt", [...SIZES, "3XL"]),
+  "bmmt-2023-purple": shirt("BmMT 2023 Purple Shirt"),
+  "bmmt-2023-teal": shirt("BmMT 2023 Teal Shirt"),
   "tote-bmmt-2026": { name: "BmMT 2026 Tote Bag", price: 1200, sizes: ["One size"] },
 };
 const isShirt = id => id !== "mystery" && !id.startsWith("tote-");

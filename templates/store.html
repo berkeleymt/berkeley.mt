@@ -12,7 +12,7 @@
   </div>
   <div class="bg-orange-50 border border-orange-200 p-4 rounded-xl flex flex-col gap-1">
     <p class="uppercase text-xs text-gray-500 flex gap-2 items-center"><i class="bi bi-exclamation-circle-fill"></i> Test mockup</p>
-    <p class="font-medium">Inventory is fake, but checkout is live: real cards are charged. Refund test orders in Stripe.</p>
+    <p class="font-medium">Stock is from the 12/3 warehouse count. Checkout is live: real cards are charged, so refund test orders in Stripe.</p>
   </div>
 </div>
 
@@ -66,19 +66,26 @@
 <script>
 const STORE_API = "https://bmt-store-checkout.andrew-js-ku.workers.dev";
 const MAX_QTY = 100; // per line; matches the checkout worker
-const SIZES = ["XS", "S", "M", "L", "XL", "2XL"];
+const SIZES = ["S", "M", "L", "XL", "2XL", "3XL"];
+const shirt = (id, name, event, date, stock) => ({ id, name, event, date, price: 9, views: ["Front", "Back"], photo: true, stock });
+const sizes = ([s, m, l, xl, xxl]) => ({ S: s, M: m, L: l, XL: xl, "2XL": xxl });
+// Fallback counts (12/3 warehouse count); live counts load from the checkout server.
 const products = [
-  { id: "bmmt-2026", views: ["Front", "Back"], name: "BmMT 2026 Shirt", event: "BmMT", date: "2026-04", price: 9, color: "#0891b2", stock: { XS: 10, S: 22, M: 16, L: 9, XL: 4, "2XL": 1 } },
-  { id: "bmt-2025", views: ["Front", "Back"], name: "BMT 2025 Shirt", event: "BMT", date: "2025-11", price: 9, color: "#2563eb", stock: { XS: 4, S: 12, M: 20, L: 18, XL: 7, "2XL": 0 } },
-  { id: "bmmt-2025", views: ["Front", "Back"], name: "BmMT 2025 Shirt", event: "BmMT", date: "2025-04", price: 9, color: "#059669", stock: { XS: 9, S: 15, M: 11, L: 3, XL: 0, "2XL": 2 } },
-  { id: "bmt-2024", views: ["Front", "Back"], name: "BMT 2024 Shirt", event: "BMT", date: "2024-11", price: 9, color: "#7c3aed", stock: { XS: 0, S: 6, M: 14, L: 10, XL: 5, "2XL": 1 } },
-  { id: "bmmt-2024", views: ["Front", "Back"], name: "BmMT 2024 Shirt", event: "BmMT", date: "2024-04", price: 9, color: "#ea580c", stock: { XS: 2, S: 8, M: 0, L: 4, XL: 6, "2XL": 0 } },
-  { id: "bmt-2023", views: ["Front", "Back"], name: "BMT 2023 Shirt", event: "BMT", date: "2023-11", price: 9, color: "#dc2626", stock: { XS: 0, S: 3, M: 5, L: 2, XL: 0, "2XL": 0 } },
+  shirt("bmmt-2026-aquatic", "BmMT 2026 Aquatic Shirt", "BmMT", "2026-04", sizes([10, 27, 30, 2, 4])),
+  shirt("bmmt-2025-violet", "BmMT 2025 Violet Shirt", "BmMT", "2025-04", sizes([8, 0, 0, 0, 0])),
+  shirt("bmmt-2025-blackberry", "BmMT 2025 Blackberry Shirt", "BmMT", "2025-04", sizes([7, 0, 1, 5, 0])),
+  shirt("bmt-2024-sky", "BMT 2024 Sky Shirt", "BMT", "2024-11", sizes([8, 0, 5, 5, 5])),
+  shirt("bmt-2024-charcoal", "BMT 2024 Charcoal Shirt", "BMT", "2024-11", sizes([1, 2, 1, 0, 0])),
+  shirt("bmmt-2024-denim", "BmMT 2024 Denim Shirt", "BmMT", "2024-04", sizes([0, 1, 1, 4, 0])),
+  shirt("bmt-2023-dark-blue", "BMT 2023 Dark Blue Shirt", "BMT", "2023-11", sizes([0, 0, 7, 4, 1])),
+  shirt("bmt-2023-mint", "BMT 2023 Mint Shirt", "BMT", "2023-11", { ...sizes([0, 7, 0, 0, 0]), "3XL": 1 }),
+  shirt("bmmt-2023-purple", "BmMT 2023 Purple Shirt", "BmMT", "2023-04", sizes([1, 3, 1, 0, 0])),
+  shirt("bmmt-2023-teal", "BmMT 2023 Teal Shirt", "BmMT", "2023-04", sizes([2, 3, 0, 0, 1])),
 ];
 const mystery = { id: "mystery", name: "Mystery Shirt", price: 8, color: "#374151",
   blurb: "Pick a size, we pick the tournament. It could be from any past BMT or BmMT." };
-mystery.stock = Object.fromEntries(SIZES.map(s => [s, products.reduce((n, p) => n + p.stock[s], 0)]));
-const tote = { id: "tote-bmmt-2026", name: "BmMT 2026 Tote Bag", event: "BmMT", date: "2026-04", price: 12, color: "#d6c7a1", views: ["Back"], stock: { "One size": 25 } };
+mystery.stock = Object.fromEntries(SIZES.map(s => [s, products.reduce((n, p) => n + (p.stock[s] ?? 0), 0)]));
+const tote = { id: "tote-bmmt-2026", name: "BmMT 2026 Tote Bag", event: "BmMT", date: "2026-04", price: 12, color: "#d6c7a1", views: ["Back"], stock: { "One size": 64 } };
 
 const cart = {};
 let eventFilter = "all";
@@ -110,8 +117,8 @@ function shirtImg(p) {
     const v = p.view || "Back";
     const tabs = p.views.length > 1 ? `<div class="absolute bottom-2 inset-x-0 flex justify-center gap-1">${p.views.map(x =>
       `<button data-view="${p.id}|${x}" class="px-2 py-0.5 rounded text-xs ${x === v ? "bg-teal-500 text-white" : "bg-white/90 border border-gray-300 text-gray-600"}">${x}</button>`).join("")}</div>` : "";
-    return `<div class="relative bg-white border border-gray-100 rounded-lg flex items-center justify-center h-52 ${tabs ? "pb-6" : ""}">
-      <img src="/store/${v === "Front" ? p.event.toLowerCase() + "-front.svg" : p.id + "-" + v.toLowerCase() + ".webp"}" alt="${p.name} ${v.toLowerCase()} design" class="w-40 h-40 object-contain">${tabs}</div>`;
+    return `<div class="relative bg-white border border-gray-100 rounded-lg overflow-hidden flex items-center justify-center h-52 ${tabs && !p.photo ? "pb-6" : ""}">
+      <img src="/store/${p.photo ? "photos/" : ""}${p.id}-${v.toLowerCase()}.webp" alt="${p.name}, ${v.toLowerCase()}" class="${p.photo ? "absolute inset-0 w-full h-full object-cover" : "w-40 h-40 object-contain"}">${tabs}</div>`;
   }
   const shirt = p.id.startsWith("tote")
     ? `<svg viewBox="0 0 200 200" class="w-40 h-40"><path d="M70 60 C70 20 130 20 130 60" fill="none" stroke="#a8977a" stroke-width="8"/><rect x="40" y="60" width="120" height="125" rx="4" fill="${p.color}" stroke="rgba(0,0,0,.2)" stroke-width="2"/></svg>`
