@@ -92,7 +92,7 @@ below:
 | 9:00 – 11:15 AM        | General / Focus            |
 | 11:15 AM – 12:15 PM    | Break                      |
 | 12:15 – 2:00 PM        | Guts                       |
-| 2:00 – 3:00 PM         | Activities and Tiebreakers |
+| 2:00 – 3:00 PM         | Activities                 |
 | 3:00 – 4:00 PM         | Awards Ceremony            |
 
 **Ceremonies on YouTube.** The Opening and Awards Ceremonies will be streamed on
@@ -161,24 +161,6 @@ Answers must also follow the [acceptable answer formats](/assets/answer-formats.
 You are responsible for setting up your own communication with your team — the
 BMT team will not be coordinating communication, and the main Zoom room will not
 be able to be used to communicate with your teammates.
-
-## Tiebreakers
-
-We use an Automatic Tiebreaking Policy, which we expect to resolve most ties! If
-you were not called for the tiebreaker round, this does _not_ mean you did not
-place in the top five.
-
-If necessary, additional tiebreaker rounds will be held as needed for top
-scorers in the Individual Round. Tiebreaker qualifiers will be announced at the
-end of lunch and will take a 15-minute test during the activities session. The 
-test will consist of either three (for the Focus
-Tests) or five (for the General Test) questions and be scored primarily on
-correctness and secondarily on submission time; that is, an earlier submission
-will be worth more than a later one with the same number of correct answers, but
-less than a later one with more correct answers.
-
-Students may submit multiple times within the duration of the test, but only the
-last submission will be considered.
 
 ## Activities
 

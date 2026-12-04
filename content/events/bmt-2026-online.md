@@ -168,23 +168,6 @@ In simpler terms, among those tied for the same score, whoever solved the
 hardest problem is placed the highest, followed by the one who solved the next
 hardest, and so on.
 
-### Additional Tiebreaker Procedure
-
-If a tie remains on the Individual Round after the preceding automatic
-tiebreaking procedure --- i.e., if two students correctly answered precisely the
-same set of problems, then those students will participate in an additional
-Tiebreaker Round. Ties that remain on the Power Round or Guts Round will not be
-tiebroken.
-
-This 15-minute test will consist of either three (for the Focus Tests) or five
-(for the General Test) questions, and be scored primarily on correctness and
-secondarily on submission time; i.e. an earlier submission will be worth more
-than a later one with the same number of correct answers, but less than a later
-one with more correct answers.
-
-Students may submit multiple times within the duration of the test, but only the
-last submission will be considered.
-
 ### Round & Scoring Summary
 
 <table>
