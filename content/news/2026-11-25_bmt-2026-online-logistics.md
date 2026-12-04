@@ -161,6 +161,31 @@ You are responsible for setting up your own communication with your team — the
 BMT team will not be coordinating communication, and the main Zoom room will not
 be able to be used to communicate with your teammates.
 
+## Code of Conduct
+
+By registering for and competing in BMT 2026 Online, every student agrees to
+follow our [Code of Conduct](/assets/code-of-conduct.pdf). Please read it
+before the event. Key rules for online events:
+
+- **No outside help.** AI tools, the internet, and other outside resources are
+  prohibited during testing rounds. Collaborate only with your own registered
+  teammates.
+- **Permitted tools only.** Pencils, erasers, blank scratch paper, rulers, and
+  compasses are permitted, and you may print the questions. Protractors,
+  calculators, and graph paper are prohibited.
+- **Stay verifiable.** Keep your camera on and in frame, stay in the testing
+  window, report disconnects to a proctor right away, and respond to proctor
+  requests.
+- **Keep exam content private.** Do not share exam content, screenshots, or
+  links with anyone outside your team, during or after the competition.
+- **Be respectful.** The Zoom and YouTube chats are monitored. You are
+  responsible for messages sent from your account.
+
+Failure to comply with any rule may result in disqualification of the
+individual or team.
+
+{% button_link(href="/assets/code-of-conduct.pdf") %} Code of Conduct {% end %}
+
 ## Activities
 
 After the Guts Round, we will be hosting student activities. These are optional
