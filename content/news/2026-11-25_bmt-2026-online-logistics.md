@@ -98,7 +98,7 @@ below:
 The entirety of the event, including the Opening and Awards ceremonies, as well
 as the testing rounds, will take place on [Zoom], video conferencing software.
 Students should download the Zoom software to their computer prior to the event.
-The Zoom meeting link will be sent to students before the live event.
+Students will receive instructions for joining Zoom before the event.
 
 {% alert(title="Camera Requirement for Awards Eligibility", status="info") %}
 Cameras are required for each student. Students must show their hands and their
@@ -116,11 +116,10 @@ containing their sign-in details. If students are having trouble logging in or
 locating the BMT 2026 Online event, please try the Forgot Password function, or
 email <team@berkeley.mt> for assistance.
 
-A sample test will be opened on ContestDojo on December 2, 2026 at 7:00 AM PT
-for students to familiarize
-themselves with the platform. A brief guide on how to use the site will also be
+Sample Individual, Team, and Guts Rounds are now open on ContestDojo for
+students to familiarize themselves with the platform. A brief guide on how to use the site will also be
 shown during the opening ceremony, though we highly encourage students to try
-the sample test beforehand to ensure a smooth process.
+the sample tests beforehand to ensure a smooth process.
 
 ### Entering Answers on ContestDojo
 
@@ -258,7 +257,7 @@ time.
 
 ### Are calculators or other reference material allowed?
 
-Graph paper and calculators are prohibited, but protractors, rulers, scratch
+Graph paper, calculators, and protractors are prohibited, but rulers, scratch
 paper, and compasses are permitted. You may print out the questions if you would
 like. Use of AI or any other outside resource during the testing round is
 strictly prohibited. Cheating in any form will not be tolerated, and failure to
