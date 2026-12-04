@@ -19,6 +19,9 @@ For any immediate questions before and during the competition, please check our
 [FAQ Page](/faqs/). If you have any additional questions, send us an email at
 <team@berkeley.mt>.
 
+All students must follow our [Code of Conduct](/assets/code-of-conduct.pdf).
+Please read it before the event.
+
 ## Registration and Check-in
 
 Registration for BMT 2026 Online will close on November 27, 2026 at 11:59 PM US
@@ -95,31 +98,37 @@ below:
 | 2:00 – 3:00 PM         | Activities                 |
 | 3:00 – 4:00 PM         | Closing Ceremony           |
 
-The entirety of the event, including the Opening and Closing Ceremonies, as well
-as the testing rounds, will take place on [Zoom], video conferencing software.
-Students should download the Zoom software to their computer prior to the event.
-Students will receive instructions for joining Zoom before the event.
+**Ceremonies on YouTube.** The Opening and Closing Ceremonies will be streamed on
+our [YouTube channel](https://berkeley.mt/youtube). Everyone is welcome to
+watch, including coaches, parents, and other spectators.
+
+**Tests on ContestDojo.** Students take the Individual Round and Guts Round on
+[ContestDojo].
+
+- Make sure every student can log in before the event. Students registered by a
+  coach received an email with their sign-in details. For login trouble or if
+  you can't find the BMT 2026 Online event, try Forgot Password or email
+  <team@berkeley.mt>.
+- Sample tests are open on ContestDojo now. We highly encourage students to try
+  them beforehand; a brief guide will also be shown at the Opening Ceremony.
+
+**Proctoring on Zoom.** Students keep [Zoom] open with their camera on during
+all testing rounds. Zoom is used only for proctoring, so coaches and parents
+should not join. Students should download Zoom before the event and will receive
+instructions for joining before tests start.
 
 {% alert(title="Camera Requirement", status="info") %}
-Cameras are required for each student. Students must show their hands and their
-phone on the camera screen. Those without cameras during the competition will
-not be eligible for any honorable mentions.
+Cameras are required for each student. Your camera must show your face, hands,
+and workspace at all times, and your microphone must stay on and unmuted unless
+a proctor says otherwise. Those without cameras during the competition will not
+be eligible for any honorable mentions. See our
+[Code of Conduct](/assets/code-of-conduct.pdf) for all online testing rules.
 {% end %}
 
-The General, Focus, and Guts Rounds will be taken on the [ContestDojo] platform.
-Students will use the platform to view problems, submit answers, as well as
-collaborate with their teams on the Guts Round.
-
-All students should ensure that they can login to ContestDojo prior to the
-event. If students were registered by a coach, they have received an email
-containing their sign-in details. If students are having trouble logging in or
-locating the BMT 2026 Online event, please try the Forgot Password function, or
-email <team@berkeley.mt> for assistance.
-
-Sample Individual, Team, and Guts Rounds are now open on ContestDojo for
-students to familiarize themselves with the platform. A brief guide on how to use the site will also be
-shown during the opening ceremony, though we highly encourage students to try
-the sample tests beforehand to ensure a smooth process.
+**Updates on live.berkeley.mt.** On the day of the event, we will post
+announcements and schedule changes on
+[live.berkeley.mt](https://live.berkeley.mt/?lp). Coaches and parents can follow
+the event there.
 
 ### Entering Answers on ContestDojo
 
@@ -156,6 +165,30 @@ You are responsible for setting up your own communication with your team — the
 BMT team will not be coordinating communication, and the main Zoom room will not
 be able to be used to communicate with your teammates.
 
+## Code of Conduct
+
+By registering for and competing in BMT 2026 Online, every student agrees to
+follow our [Code of Conduct](/assets/code-of-conduct.pdf). Please read it
+before the event. Key rules for online events:
+
+- **No outside help.** AI tools, the internet, and other outside resources are
+  prohibited during testing rounds. Collaborate only with your own registered
+  teammates.
+- **Permitted tools only.** Pencils, erasers, blank scratch paper, rulers, and
+  compasses are permitted, and you may print the questions. Protractors,
+  calculators, and graph paper are prohibited.
+- **Stay verifiable.** Keep your camera and microphone on, stay in the testing
+  window, report disconnects to a proctor right away, and respond to proctor
+  requests.
+- **Keep exam content private.** Do not share exam content, screenshots, or
+  links with anyone outside your team, during or after the competition.
+- **Be respectful.** The Zoom and YouTube chats are monitored. You are
+  responsible for messages sent from your account.
+
+Failure to comply with any rule may result in disqualification of the
+individual or team.
+
+{% button_link(href="/assets/code-of-conduct.pdf") %} Code of Conduct {% end %}
 
 ## Activities
 
@@ -201,10 +234,11 @@ See our [FAQ Page](/faqs/) for answers to common questions about registration, e
 Coaches/parents should help their students log into Zoom and their ContestDojo
 student accounts; no further action is required from coaches on the day of the
 event. As long as all of your students are successfully registered (placed on a
-team and their waivers are signed), then you are all set! Coaches are welcome to
-join the Opening and Closing Ceremonies. Due to Zoom capacity restrictions, we ask
-that parents watch the Opening and Closing Ceremonies with their children on the
-same device.
+team and their waivers are signed), then you are all set! Everyone, including
+coaches, parents, and other spectators, is welcome to watch the Opening and
+Closing Ceremonies on our [YouTube channel](https://berkeley.mt/youtube), and
+coaches and parents can follow the rest of the event on
+[live.berkeley.mt](https://live.berkeley.mt/?lp).
 
 ### Will students be penalized for not attending the Opening Ceremony?
 
