@@ -96,15 +96,15 @@ below:
 | 3:00 – 4:00 PM         | Awards Ceremony            |
 
 The Opening and Awards Ceremonies will be streamed on our
-[YouTube channel](https://berkeley.mt/youtube). Everyone is welcome to watch,
-including students, coaches, parents, and other spectators. The testing rounds will take place on [Zoom], video conferencing
-software.
-Students should download the Zoom software to their computer prior to the event.
-Students will receive instructions for joining Zoom before the event.
+[YouTube channel](https://berkeley.mt/youtube). Anyone can watch, including
+coaches, parents, and other spectators.
 
-On the day of the event, check [live.berkeley.mt](https://live.berkeley.mt/?lp)
-for schedule updates, announcements, and where to join activities, including if
-you cannot access Zoom.
+The testing rounds will take place on [Zoom]. Students should download Zoom
+ahead of time and will receive instructions for joining before the event.
+
+On the day of the event, [live.berkeley.mt](https://live.berkeley.mt/?lp) will
+have schedule changes, announcements, and how to join activities. Check it first
+if you can't get into Zoom.
 
 {% alert(title="Camera Requirement for Awards Eligibility", status="info") %}
 Cameras are required for each student. Students must show their hands and their
