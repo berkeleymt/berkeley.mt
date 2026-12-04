@@ -19,6 +19,9 @@ For any immediate questions before and during the competition, please check our
 [FAQ Page](/faqs/). If you have any additional questions, send us an email at
 <team@berkeley.mt>.
 
+All students must follow our [Code of Conduct](/assets/code-of-conduct.pdf).
+Please read it before the event.
+
 ## Registration and Check-in
 
 Registration for BMT 2026 Online will close on November 27, 2026 at 11:59 PM US
