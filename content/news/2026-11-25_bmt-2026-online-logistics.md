@@ -102,8 +102,8 @@ take place on [Zoom], video conferencing software. Students should download the
 Zoom software to their computer prior to the event, and will receive
 instructions for joining Zoom before the event.
 
-On the day of the event, schedule changes and announcements will be posted on
-[live.berkeley.mt](https://live.berkeley.mt/?lp). Coaches and parents can follow
+On the day of the event, schedule changes, announcements, and how to join
+activities will be posted on [live.berkeley.mt](https://live.berkeley.mt/?lp). Coaches and parents can follow
 the event there, and students should check it as a backup if they cannot access
 Zoom.
 
