@@ -100,7 +100,7 @@ The Opening and Awards Ceremonies will be streamed on our
 including students, coaches, parents, and other spectators. The testing rounds will take place on [Zoom], video conferencing
 software.
 Students should download the Zoom software to their computer prior to the event.
-The Zoom meeting link will be sent to students before the live event.
+Students will receive instructions for joining Zoom before the event.
 
 On the day of the event, check [live.berkeley.mt](https://live.berkeley.mt/?lp)
 for schedule updates, announcements, and where to join activities, including if
@@ -122,11 +122,39 @@ containing their sign-in details. If students are having trouble logging in or
 locating the BMT 2026 Online event, please try the Forgot Password function, or
 email <team@berkeley.mt> for assistance.
 
-A sample test will be opened on ContestDojo on December 2, 2026 at 7:00 AM PT
-for students to familiarize
-themselves with the platform. A brief guide on how to use the site will also be
+Sample Individual, Team, and Guts Rounds are now open on ContestDojo for
+students to familiarize themselves with the platform. A brief guide on how to use the site will also be
 shown during the opening ceremony, though we highly encourage students to try
-the sample test beforehand to ensure a smooth process.
+the sample tests beforehand to ensure a smooth process.
+
+### Entering Answers on ContestDojo
+
+Type answers as plain text ([AsciiMath](https://asciimath.org/) syntax); no
+LaTeX needed. **The preview under the answer box is what will be graded**, so
+check it before moving on.
+
+<table>
+<thead><tr><th>Type</th><th>Preview shows</th></tr></thead>
+<tbody>
+<tr><td><kbd>1/2</kbd></td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{1}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></td></tr>
+<tr><td><kbd>(25pi)/6</kbd></td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>25</mn><mi>π</mi></mrow><mn>6</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{25 \pi}{6}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">6</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">25</span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></td></tr>
+<tr><td><kbd>3sqrt(7)</kbd></td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msqrt><mn>7</mn></msqrt></mrow><annotation encoding="application/x-tex">3 \sqrt{7}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord">3</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">7</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width='400em' height='1.08em' viewBox='0 0 400000 1080' preserveAspectRatio='xMinYMin slice'><path d='M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z'/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span></td></tr>
+<tr><td><kbd>2^(2026)+1</kbd></td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>2026</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^{2026} + 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2026</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></td></tr>
+</tbody>
+</table>
+
+Answers must also follow the [acceptable answer formats](/assets/answer-formats.pdf).
 
 ### Communication
 
@@ -234,7 +262,7 @@ time.
 
 ### Are calculators or other reference material allowed?
 
-Graph paper and calculators are prohibited, but protractors, rulers, scratch
+Graph paper, calculators, and protractors are prohibited, but rulers, scratch
 paper, and compasses are permitted. You may print out the questions if you would
 like. Use of AI or any other outside resource during the testing round is
 strictly prohibited. Cheating in any form will not be tolerated, and failure to
