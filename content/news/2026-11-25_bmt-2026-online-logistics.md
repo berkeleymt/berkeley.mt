@@ -103,10 +103,10 @@ The testing rounds will take place on [Zoom], a video conferencing software.
 Students should download Zoom prior to the event, and will receive instructions
 for joining Zoom before tests start.
 
-On the day of the event, we will post announcements and schedule changes on
-[live.berkeley.mt](https://live.berkeley.mt/?lp). Coaches and parents can follow
-the event there, and students should check it as a backup if they cannot access
-Zoom.
+Zoom is used only for proctoring, so coaches and parents should not join the
+Zoom meeting. On the day of the event, they can follow announcements and
+schedule changes on [live.berkeley.mt](https://live.berkeley.mt/?lp). Students
+who cannot access Zoom can also check live.berkeley.mt for updates.
 
 {% alert(title="Camera Requirement for Awards Eligibility", status="info") %}
 Cameras are required for each student. Students must show their hands and their
