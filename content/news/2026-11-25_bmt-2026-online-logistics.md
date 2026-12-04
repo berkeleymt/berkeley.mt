@@ -92,18 +92,18 @@ below:
 | 9:00 – 11:15 AM        | General / Focus            |
 | 11:15 AM – 12:15 PM    | Break                      |
 | 12:15 – 2:00 PM        | Guts                       |
-| 2:00 – 3:00 PM         | Activities and Tiebreakers |
-| 3:00 – 4:00 PM         | Awards Ceremony            |
+| 2:00 – 3:00 PM         | Activities                 |
+| 3:00 – 4:00 PM         | Closing Ceremony           |
 
-The entirety of the event, including the Opening and Awards ceremonies, as well
+The entirety of the event, including the Opening and Closing Ceremonies, as well
 as the testing rounds, will take place on [Zoom], video conferencing software.
 Students should download the Zoom software to their computer prior to the event.
 Students will receive instructions for joining Zoom before the event.
 
-{% alert(title="Camera Requirement for Awards Eligibility", status="info") %}
+{% alert(title="Camera Requirement", status="info") %}
 Cameras are required for each student. Students must show their hands and their
 phone on the camera screen. Those without cameras during the competition will
-not be eligible for awards, including honorable mentions.
+not be eligible for any honorable mentions.
 {% end %}
 
 The General, Focus, and Guts Rounds will be taken on the [ContestDojo] platform.
@@ -156,23 +156,6 @@ You are responsible for setting up your own communication with your team — the
 BMT team will not be coordinating communication, and the main Zoom room will not
 be able to be used to communicate with your teammates.
 
-## Tiebreakers
-
-We use an Automatic Tiebreaking Policy, which we expect to resolve most ties! If
-you were not called for the tiebreaker round, this does _not_ mean you did not
-place in the top five.
-
-If necessary, additional tiebreaker rounds will be held as needed for top
-scorers in the Individual Round. Tiebreaker qualifiers will be announced at the
-end of lunch and will take a 15-minute test during the activities session. The 
-test will consist of either three (for the Focus
-Tests) or five (for the General Test) questions and be scored primarily on
-correctness and secondarily on submission time; that is, an earlier submission
-will be worth more than a later one with the same number of correct answers, but
-less than a later one with more correct answers.
-
-Students may submit multiple times within the duration of the test, but only the
-last submission will be considered.
 
 ## Activities
 
@@ -204,11 +187,10 @@ participates in any test. You will not be allowed to participate in any of the e
 having your waiver signed, and no extra time will be given if you are unable to
 start due to not having a signed waiver.
 
-## Awards
+## Closing Ceremony
 
-Top-scoring individuals and teams will be announced at the Awards Ceremony from
-3:00 – 4:00 PM. For BMT Online, we will provide an official ranking as well as
-certificates for top-scoring teams.
+We will hold a Closing Ceremony after activities. All participants receive a
+participation certificate. There are no physical awards for online tournaments.
 
 ## Frequently Asked Questions
 
@@ -220,8 +202,8 @@ Coaches/parents should help their students log into Zoom and their ContestDojo
 student accounts; no further action is required from coaches on the day of the
 event. As long as all of your students are successfully registered (placed on a
 team and their waivers are signed), then you are all set! Coaches are welcome to
-join the Opening and Award Ceremonies. Due to Zoom capacity restrictions, we ask
-that parents watch the Opening and Award Ceremonies with their children on the
+join the Opening and Closing Ceremonies. Due to Zoom capacity restrictions, we ask
+that parents watch the Opening and Closing Ceremonies with their children on the
 same device.
 
 ### Will students be penalized for not attending the Opening Ceremony?
