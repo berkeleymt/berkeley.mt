@@ -191,11 +191,9 @@ participates in any test. You will not be allowed to participate in any of the e
 having your waiver signed, and no extra time will be given if you are unable to
 start due to not having a signed waiver.
 
-## Awards
+## Closing Ceremony
 
-Top-scoring individuals and teams will be announced at the Closing Ceremony from
-3:00 – 4:00 PM. For BMT Online, the top 50% receive Honorable Mention and the
-top 25% receive Distinguished Honorable Mention. All participants receive a
+We will hold a Closing Ceremony after activities. All participants receive a
 participation certificate. There are no physical awards for online tournaments.
 
 ## Frequently Asked Questions
