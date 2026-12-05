@@ -1,0 +1,42 @@
+# Day-of schedule for the home page's Live schedule card (templates/index.html).
+# Copied from live.berkeley.mt's data/schedule.toml; live.berkeley.mt is the source of truth,
+# so update both when a time moves. Times are 24-hour Pacific.
+
+title = "BMT 2026 Online"
+date = "2026-12-05"
+live_url = "https://live.berkeley.mt/"
+
+[[events]]
+title = "Opening Ceremony"
+start = "08:30"
+end = "09:00"
+location = "YouTube"
+
+[[events]]
+title = "General / Focus"
+start = "09:25"
+end = "11:25"
+location = "ContestDojo, with Zoom open"
+
+[[events]]
+title = "Break"
+start = "11:25"
+end = "12:15"
+
+[[events]]
+title = "Guts"
+start = "12:15"
+end = "14:00"
+location = "ContestDojo, with Zoom open"
+
+[[events]]
+title = "Activities"
+start = "14:00"
+end = "15:00"
+location = "Zoom"
+
+[[events]]
+title = "Closing Ceremony"
+start = "15:00"
+end = "16:00"
+location = "YouTube"

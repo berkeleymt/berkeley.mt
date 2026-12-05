@@ -1,0 +1,25 @@
+/* Live schedule card on the home page (templates/index.html) */
+.lsched{--accent:#0096cf;--accent-ink:#00749f;--ink:#1a1a1a;--muted:#6b7280;--bg:#eff6ff;--bd:#bfdbfe;color:var(--ink);background:var(--bg);border:1px solid var(--bd);border-radius:.75rem;padding:16px;margin:0 0 .5rem}
+.lsched a{text-decoration:none;box-shadow:none;color:inherit}
+.lsched .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lsched .eyebrow{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--muted)}
+.lsched .live{display:none;width:6px;height:6px;border-radius:9999px;background:#dc2626;animation:lsched-pulse 1.5s infinite}
+.lsched[data-state="live"] .live{display:inline-block}
+.lsched .ttl{display:block;font-size:16px;line-height:24px;font-weight:500;margin-top:8px}
+.lsched .hd .bi-chevron-right{transition:transform .15s}
+.lsched .hd:hover .bi-chevron-right{transform:translateX(2px)}
+.lsched ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.lsched li{display:grid;grid-template-columns:7.5rem 1fr auto;gap:8px;align-items:baseline;padding:6px 8px;border-radius:.5rem;font-size:14px;line-height:20px}
+.lsched li .t{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lsched li .n{font-weight:500}
+.lsched li .l{color:var(--muted);font-size:13px;text-align:right}
+.lsched li .tag{display:none;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-radius:9999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.lsched li.now{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.lsched li.now .tag.now{display:inline-block;background:#dc2626;color:#fff}
+.lsched li.next .tag.next{display:inline-block;background:var(--bd);color:var(--accent-ink)}
+.lsched li.past{opacity:.5}
+.lsched .ft{margin-top:10px;font-size:12px;line-height:16px;color:var(--muted)}
+.lsched .ft a{color:var(--accent-ink);font-weight:500}
+.lsched .ft a:hover{text-decoration:underline}
+@media (max-width:640px){.lsched li{grid-template-columns:7.25rem 1fr}.lsched li .l{display:none}}
+@keyframes lsched-pulse{50%{opacity:.3}}

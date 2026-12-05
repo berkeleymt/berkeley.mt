@@ -1,0 +1,23 @@
+{#- Day-of Live schedule card for the home page. `s` is the schedule data (data/<event>-schedule.toml). -#}
+<link rel="stylesheet" href="{{ get_url(path='live-schedule.css') }}">
+<section class="lsched not-prose" data-date="{{ s.date }}">
+  <a class="hd" href="{{ s.live_url }}">
+    <span>
+      <span class="eyebrow"><i class="bi bi-broadcast"></i>Live schedule<span class="live"></span></span>
+      <span class="ttl">{{ s.title }}: {{ s.date | date(format="%A, %B %-d") }}</span>
+    </span>
+    <i class="bi bi-chevron-right"></i>
+  </a>
+  <ol>
+    {%- for e in s.events %}
+    {%- set sh = e.start | split(pat=":") | first | int %}{%- set eh = e.end | split(pat=":") | first | int %}
+    <li data-start="{{ e.start }}" data-end="{{ e.end }}">
+      <span class="t">{% if sh > 12 %}{{ sh - 12 }}{% else %}{{ sh }}{% endif %}:{{ e.start | split(pat=":") | last }}–{% if eh > 12 %}{{ eh - 12 }}{% else %}{{ eh }}{% endif %}:{{ e.end | split(pat=":") | last }}{% if eh >= 12 %} PM{% else %} AM{% endif %}</span>
+      <span class="n">{{ e.title }}<span class="tag now">Now</span><span class="tag next">Next</span></span>
+      <span class="l">{{ e.location | default(value="") }}</span>
+    </li>
+    {%- endfor %}
+  </ol>
+  <p class="ft">Times are Pacific. For updates and changes, see <a href="{{ s.live_url }}">live.berkeley.mt</a>.</p>
+</section>
+<script src="{{ get_url(path='live-schedule.js') }}" defer></script>
