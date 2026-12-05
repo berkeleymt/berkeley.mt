@@ -6,6 +6,13 @@ title = "BMT 2026 Online"
 date = "2026-12-05"
 live_url = "https://live.berkeley.mt/"
 
+# Optional highlighted alert at the top of the card (e.g. the latest live.berkeley.mt update).
+# Delete this table to hide it.
+[alert]
+title = "Zoom restarted"
+body = "We are slightly delayed due to technical issues. If you had trouble joining Zoom, please try again."
+href = "https://live.berkeley.mt/updates/"
+
 [[events]]
 title = "Opening Ceremony"
 start = "08:30"

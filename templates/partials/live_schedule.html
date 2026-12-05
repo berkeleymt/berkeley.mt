@@ -8,6 +8,12 @@
     </span>
     <i class="bi bi-chevron-right"></i>
   </a>
+  {%- if s.alert %}
+  <a class="alert" href="{{ s.alert.href | default(value=s.live_url) }}" role="alert">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <span><strong>{{ s.alert.title }}.</strong> {{ s.alert.body }}</span>
+  </a>
+  {%- endif %}
   <ol>
     {%- for e in s.events %}
     {%- set sh = e.start | split(pat=":") | first | int %}{%- set eh = e.end | split(pat=":") | first | int %}
