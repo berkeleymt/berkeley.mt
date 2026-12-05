@@ -246,19 +246,22 @@ async function admin(req, env, url) {
     let msg = "";
     try {
       if (url.pathname === "/admin/stock") {
-        const id = f.get("product"), size = f.get("size"), shelf = Number(f.get("shelf")), was = Number(f.get("was"));
+        const id = f.get("product"), size = f.get("size"), shelf = Number(f.get("shelf")), was = Number(f.get("was")), wasQty = Number(f.get("qty"));
         if (!CATALOG[id] || id === "mystery" || !CATALOG[id].sizes.includes(size) || !Number.isInteger(shelf) || shelf < 0) throw new Error("Bad count");
-        if (f.get("was") === null || !Number.isInteger(was)) throw new Error("Reload the stock page and try again.");
-        // Apply the change from the shelf count shown on the page, so checkouts since then aren't undone.
-        const delta = shelf - was;
-        await db.batch([
+        const stale = `${label(id, size)} changed since the stock page loaded (a checkout or another save). Reload the stock page and recount.`;
+        if (f.get("was") === null || f.get("qty") === null || !Number.isInteger(was) || !Number.isInteger(wasQty)) throw new Error(stale);
+        // was - wasQty is what the page counted as held or waiting to be packed; only save if sellable stock hasn't moved since.
+        const qty = shelf - (was - wasQty), delta = qty - wasQty;
+        if (qty < 0) throw new Error(`${label(id, size)}: ${shelf} on the shelf is less than what's in open checkouts or waiting to be packed.`);
+        const res = await db.batch([
           db.prepare("INSERT OR IGNORE INTO stock (product, size, qty) VALUES (?, ?, 0)").bind(id, size),
-          db.prepare("UPDATE stock SET qty = qty + ? WHERE product = ? AND size = ?").bind(delta, id, size),
           ...(isShirt(id) ? [
             db.prepare("INSERT OR IGNORE INTO pool (size, free) VALUES (?, 0)").bind(size),
-            db.prepare("UPDATE pool SET free = free + ? WHERE size = ?").bind(delta, size),
+            db.prepare("UPDATE pool SET free = free + ? WHERE size = ? AND (SELECT qty FROM stock WHERE product = ? AND size = ?) = ?").bind(delta, size, id, size, wasQty),
           ] : []),
+          db.prepare("UPDATE stock SET qty = ? WHERE product = ? AND size = ? AND qty = ?").bind(qty, id, size, wasQty),
         ]);
+        if (!res.at(-1).meta.changes) throw new Error(stale);
         msg = `Saved ${label(id, size)}: ${shelf} on the shelf.`;
       } else if (url.pathname === "/admin/pack") {
         const o = orders.find(x => x.id === f.get("id") && x.status === "paid" && !x.packed);
@@ -294,7 +297,13 @@ async function admin(req, env, url) {
   }
 
   await reconcile(env).catch(e => console.log("reconcile failed", e.message));
-  const orders = (await db.prepare("SELECT * FROM orders WHERE status IN ('held', 'paid') ORDER BY created DESC LIMIT 500").all()).results;
+  // One batch = one consistent snapshot, so the shelf counts below can't miss a checkout that lands mid-load.
+  const [ordersRes, stockRes, poolRes] = await db.batch([
+    db.prepare("SELECT * FROM orders WHERE status IN ('held', 'paid') ORDER BY created DESC LIMIT 500"),
+    db.prepare("SELECT product, size, qty FROM stock"),
+    db.prepare("SELECT size, free FROM pool"),
+  ]);
+  const orders = ordersRes.results;
   const toPack = orders.filter(o => o.status === "paid" && !o.packed).reverse();
 
   if (url.pathname === "/admin/manifest.csv") {
@@ -309,7 +318,9 @@ async function admin(req, env, url) {
   }
   if (url.pathname !== "/admin") return new Response("Not found", { status: 404 });
 
-  const st = await readStock(db);
+  const st = { stock: {}, pool: {} };
+  for (const r of stockRes.results) (st.stock[r.product] ??= {})[r.size] = r.qty;
+  for (const r of poolRes.results) st.pool[r.size] = r.free;
   const { held, toPack: unpacked } = committed(orders);
   const sold = {};
   for (const o of orders) if (o.status === "paid") for (const i of JSON.parse(o.items)) sold[i.id + "|" + i.size] = (sold[i.id + "|" + i.size] || 0) + i.qty;
@@ -317,7 +328,7 @@ async function admin(req, env, url) {
     p.sizes.map(s => { const k = id + "|" + s;
       const shelf = id === "mystery" ? "" : (st.stock[id]?.[s] ?? 0) + (held[k] || 0) + (unpacked[k] || 0);
       return `<tr><td>${esc(s)}</td><td><b>${avail(st, id, s)}</b></td><td>${held[k] || 0}</td><td>${unpacked[k] || 0}</td><td>${sold[k] || 0}</td><td>${id === "mystery" ? "" :
-        `<form method="post" action="/admin/stock"><input type="hidden" name="product" value="${esc(id)}"><input type="hidden" name="size" value="${esc(s)}"><input type="hidden" name="was" value="${shelf}"><input name="shelf" type="number" min="0" value="${shelf}"> <button>Save</button></form>`}</td></tr>`; }).join("")).join("");
+        `<form method="post" action="/admin/stock"><input type="hidden" name="product" value="${esc(id)}"><input type="hidden" name="size" value="${esc(s)}"><input type="hidden" name="was" value="${shelf}"><input type="hidden" name="qty" value="${st.stock[id]?.[s] ?? 0}"><input name="shelf" type="number" min="0" value="${shelf}"> <button>Save</button></form>`}</td></tr>`; }).join("")).join("");
   const orderCard = o => { const c = JSON.parse(o.customer || "{}"), items = JSON.parse(o.items);
     const mysteries = items.filter(i => i.id === "mystery").flatMap(i => Array(i.qty).fill(i.size));
     return `<div class="card"><b>#${esc(o.id.slice(0, 8))}</b> · ${new Date((o.paid_at || o.created) * 1000).toLocaleString("en-US", { timeZone: "America/Los_Angeles" })} · $${((o.total || 0) / 100).toFixed(2)}

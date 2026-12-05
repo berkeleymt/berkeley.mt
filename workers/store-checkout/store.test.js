@@ -154,22 +154,35 @@ test("paid order: one alert, manifest, packing with mystery picks", async () => 
 
 test("recount sets shelf count net of open orders", async () => {
   await buy([{ id: "bmt-2022-sky", size: "L", qty: 2 }]);
-  const r = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "3", was: "4" });
+  const r = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "3", was: "4", qty: "2" });
   assert.match(decodeURIComponent(r.headers.get("location")), /Saved/);
   assert.equal(qty("bmt-2022-sky", "L"), 1);
   assert.equal(pool("L"), 46 - 2 - 1);
-  const bad = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "1", was: "3" });
+  const bad = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "1", was: "3", qty: "1" });
   assert.match(decodeURIComponent(bad.headers.get("location")), /less than/);
   assert.equal(qty("bmt-2022-sky", "L"), 1);
 });
 
-test("recount doesn't undo a checkout that happened after the page loaded", async () => {
-  // Page showed 4 on the shelf; a buyer then holds 2; staff confirms 4.
+test("recount from a stale page is rejected instead of undoing a checkout or repeating a save", async () => {
+  // Page showed 4 on the shelf, 4 sellable; a buyer then holds 2; staff confirms 4.
   await buy([{ id: "bmt-2022-sky", size: "L", qty: 2 }]);
-  await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "4", was: "4" });
-  assert.equal(qty("bmt-2022-sky", "L"), 2);
-  const r = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "4" });
+  let r = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "4", was: "4", qty: "4" });
   assert.match(decodeURIComponent(r.headers.get("location")), /Reload/);
+  assert.equal(qty("bmt-2022-sky", "L"), 2);
+  assert.equal(pool("L"), 44);
+  r = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "4" });
+  assert.match(decodeURIComponent(r.headers.get("location")), /Reload/);
+  // Two tabs both showing 4 shelf / 2 sellable, both counting 3: only the first save applies.
+  for (const _ of [1, 2]) r = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "3", was: "4", qty: "2" });
+  assert.match(decodeURIComponent(r.headers.get("location")), /Reload/);
+  assert.equal(qty("bmt-2022-sky", "L"), 1);
+  assert.equal(pool("L"), 43);
+});
+
+test("stock page form carries the shelf and sellable counts it showed", async () => {
+  await buy([{ id: "bmt-2022-sky", size: "L", qty: 2 }]);
+  const html = await (await worker.fetch(new Request("https://w.dev/admin", { headers: auth }), env)).text();
+  assert.match(html, /name="product" value="bmt-2022-sky"><input type="hidden" name="size" value="L"><input type="hidden" name="was" value="4"><input type="hidden" name="qty" value="2">/);
 });
 
 test("Stripe back link releases the shopper's hold", async () => {
