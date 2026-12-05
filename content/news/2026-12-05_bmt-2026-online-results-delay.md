@@ -1,0 +1,15 @@
++++
+title = "BMT 2026 Online Results Delay"
+date = 2026-12-05
++++
+
+Thank you to everyone who participated in BMT 2026 Online! We were glad to see
+so many of you today, especially the collaboration between some teams during
+team rounds. We hope everyone had an amazing time solving interesting math
+questions!
+
+Regarding awards, competition-wide results and score reports will be made
+available on your ContestDojo account on Monday or Tuesday morning. They will
+not be announced synchronously or live-streamed.
+
+We apologize for this delay and we thank you for your patience!
