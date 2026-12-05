@@ -10,7 +10,7 @@ live_url = "https://live.berkeley.mt/"
 # Delete this table to hide it.
 [alert]
 title = "Zoom restarted"
-body = "We are slightly delayed due to technical issues. If you had trouble joining Zoom, please try again."
+body = "Tests already started. If you had trouble joining Zoom, please try again."
 href = "https://live.berkeley.mt/updates/"
 
 [[events]]
