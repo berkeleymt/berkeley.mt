@@ -1,0 +1,41 @@
+{#- Day-of Live schedule card for the home page. `s` is the schedule data (data/<event>-schedule.toml). -#}
+<link rel="stylesheet" href="{{ get_url(path='live-schedule.css') }}">
+<section class="lsched not-prose" data-date="{{ s.date }}">
+  <a class="hd" href="{{ s.live_url }}">
+    <span>
+      <span class="eyebrow"><i class="bi bi-broadcast"></i>Live schedule<span class="live"></span></span>
+      <span class="ttl">{{ s.title }}: {{ s.date | date(format="%A, %B %-d") }}</span>
+    </span>
+    <i class="bi bi-chevron-right"></i>
+  </a>
+  {%- if s.alert %}
+  <a class="alert" href="{{ s.alert.href | default(value=s.live_url) }}">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <span><strong>{{ s.alert.title }}.</strong> {{ s.alert.body }}</span>
+  </a>
+  {%- endif %}
+  <ol>
+    {%- for e in s.events %}
+    {%- set sh = e.start | split(pat=":") | first | int %}{%- set eh = e.end | split(pat=":") | first | int %}
+    {%- set link = "" %}{% if e.link and e.link is starting_with("https://") %}{% set link = e.link %}{% endif %}
+    <li data-start="{{ e.start }}" data-end="{{ e.end }}">
+      <details>
+        <summary>
+          <span class="t">{% if sh > 12 %}{{ sh - 12 }}{% else %}{{ sh }}{% endif %}:{{ e.start | split(pat=":") | last }}{% if sh < 12 and eh >= 12 %} AM{% endif %}–{% if eh > 12 %}{{ eh - 12 }}{% else %}{{ eh }}{% endif %}:{{ e.end | split(pat=":") | last }}{% if eh >= 12 %} PM{% else %} AM{% endif %}</span>
+          <span class="n">{{ e.title }}<span class="tag now">Now</span><span class="tag next">Next</span></span>
+          <span class="l">{{ e.location | default(value="") }}</span>
+          <i class="bi bi-chevron-down{% if not e.description and not link %} invisible{% endif %}"></i>
+        </summary>
+        {%- if e.description or link %}
+        <div class="d">
+          {% if e.description %}{{ e.description | markdown | safe }}{% endif %}
+          {% if link %}<p><a class="btn" href="{{ link }}" target="_blank" rel="noopener">{{ e.link_label | default(value="Open") }}<i class="bi bi-box-arrow-up-right"></i></a></p>{% endif %}
+        </div>
+        {%- endif %}
+      </details>
+    </li>
+    {%- endfor %}
+  </ol>
+  <p class="ft">Tap a row for details. Times are Pacific. For updates and changes, see <a href="{{ s.live_url }}">live.berkeley.mt</a>.</p>
+</section>
+<script src="{{ get_url(path='live-schedule.js') }}" defer></script>

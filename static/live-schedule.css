@@ -1,0 +1,41 @@
+/* Live schedule card on the home page (templates/index.html) */
+.lsched{--accent:#0096cf;--accent-ink:#00749f;--ink:#1a1a1a;--muted:#6b7280;--bg:#eff6ff;--bd:#bfdbfe;color:var(--ink);background:var(--bg);border:1px solid var(--bd);border-radius:.75rem;padding:16px;margin:0 0 .5rem}
+.lsched a{text-decoration:none;box-shadow:none;color:inherit}
+.lsched .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lsched .eyebrow{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--muted)}
+.lsched .live{display:none;width:6px;height:6px;border-radius:9999px;background:#dc2626;animation:lsched-pulse 1.5s infinite}
+.lsched[data-state="live"] .live{display:inline-block}
+.lsched .ttl{display:block;font-size:16px;line-height:24px;font-weight:500;margin-top:8px}
+.lsched .hd .bi-chevron-right{transition:transform .15s}
+.lsched .hd:hover .bi-chevron-right{transform:translateX(2px)}
+.lsched .alert{display:flex;gap:8px;align-items:baseline;margin-top:12px;padding:8px 10px;border-radius:.5rem;background:#fef3c7;border:1px solid #fcd34d;color:#78350f;font-size:14px;line-height:20px}
+.lsched .alert i{color:#d97706}
+.lsched .alert:hover{background:#fde68a}
+.lsched ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.lsched li{border-radius:.5rem;font-size:14px;line-height:20px}
+.lsched summary{display:grid;grid-template-columns:9.25rem 1fr auto 1rem;gap:8px;align-items:baseline;padding:6px 8px;border-radius:.5rem;cursor:pointer;list-style:none;user-select:none}
+.lsched summary::-webkit-details-marker{display:none}
+.lsched summary:hover{background:rgba(255,255,255,.6)}
+.lsched summary .bi-chevron-down{font-size:12px;color:var(--muted);transition:transform .15s}
+.lsched summary .invisible{visibility:hidden}
+.lsched details[open] .bi-chevron-down{transform:rotate(180deg)}
+.lsched .d{padding:2px 8px 10px calc(9.25rem + 16px);color:#374151;font-size:14px;line-height:20px}
+.lsched .d p,.lsched .d ul{margin:0 0 8px}
+.lsched .d ul{list-style:disc;padding-left:1.25rem}
+.lsched .d a{color:var(--accent-ink);text-decoration:underline}
+.lsched .d a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;background:var(--accent-ink);color:#fff;border-radius:9999px;padding:4px 12px}
+.lsched .d a.btn:hover{background:var(--accent)}
+.lsched .d a.btn i{font-size:12px}
+.lsched li .t{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lsched li .n{font-weight:500}
+.lsched li .l{color:var(--muted);font-size:13px;text-align:right}
+.lsched li .tag{display:none;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-radius:9999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.lsched li.now{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.lsched li.now .tag.now{display:inline-block;background:#dc2626;color:#fff}
+.lsched li.next .tag.next{display:inline-block;background:var(--bd);color:var(--accent-ink)}
+.lsched li.past summary{opacity:.5}
+.lsched .ft{margin-top:10px;font-size:12px;line-height:16px;color:var(--muted)}
+.lsched .ft a{color:var(--accent-ink);font-weight:500}
+.lsched .ft a:hover{text-decoration:underline}
+@media (max-width:640px){.lsched summary{grid-template-columns:8.75rem 1fr 1rem}.lsched li .l{display:none}.lsched .d{padding-left:8px}}
+@keyframes lsched-pulse{50%{opacity:.3}}
