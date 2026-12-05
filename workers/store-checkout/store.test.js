@@ -99,7 +99,7 @@ test("expired checkout returns stock once", async () => {
   await worker.scheduled({}, env);
   assert.deepEqual(status(), ["released"]);
   assert.equal(qty("bmt-2022-sky", "L"), 4);
-  assert.equal(qty("tote-bmmt-2026", "One size"), 64);
+  assert.equal(qty("tote-bmmt-2026", "One size"), 62);
   assert.equal(pool("L"), 46);
 });
 

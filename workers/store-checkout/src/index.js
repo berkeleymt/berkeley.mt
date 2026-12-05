@@ -27,7 +27,7 @@ const HOLD_SECONDS = 31 * 60; // Stripe requires checkout sessions to last at le
 const FREEBIE = "+1 freebie (your pick) + card";
 
 const allowedOrigin = o =>
-  o === "https://berkeley.mt" ||
+  o === "https://berkeley.mt" || o === "https://www.berkeley.mt" ||
   /^https:\/\/([a-z0-9-]+\.)?berkeley-mt\.pages\.dev$/.test(o) ||
   /^http:\/\/localhost(:\d+)?$/.test(o);
 

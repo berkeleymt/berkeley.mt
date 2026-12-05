@@ -13,6 +13,6 @@ INSERT OR REPLACE INTO stock (product, size, qty) VALUES
  ('bmmt-2023-purple','S',1),('bmmt-2023-purple','M',3),('bmmt-2023-purple','L',1),('bmmt-2023-purple','XL',0),('bmmt-2023-purple','2XL',0),
  ('bmmt-2023-teal','S',2),('bmmt-2023-teal','M',3),('bmmt-2023-teal','L',0),('bmmt-2023-teal','XL',0),('bmmt-2023-teal','2XL',1),
  ('bmt-2022-sky','S',2),('bmt-2022-sky','M',0),('bmt-2022-sky','L',4),('bmt-2022-sky','XL',5),('bmt-2022-sky','2XL',0),
- ('tote-bmmt-2026','One size',64);
+ ('tote-bmmt-2026','One size',62);
 INSERT OR REPLACE INTO pool (size, free)
   SELECT size, SUM(qty) FROM stock WHERE product NOT LIKE 'tote-%' GROUP BY size;
