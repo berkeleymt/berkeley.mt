@@ -396,7 +396,7 @@ move you and any seats you've already paid for.
 <details>
 <summary>Are there awards for the online tournament?</summary>
 
-For online tournaments, the top 50% receive Honorable Mention and the top 25%
+For online tournaments, the top 50% receive Honorable Mention and the top 20%
 receive Distinguished Honorable Mention. All participants receive a
 participation certificate. There are no physical awards for online tournaments.
 
