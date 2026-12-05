@@ -117,6 +117,13 @@ all testing rounds. Zoom is used only for proctoring, so coaches and parents
 should not join. Students should download Zoom before the event and will receive
 instructions for joining before tests start.
 
+**Finding your Zoom link.** Each student's Zoom links and passwords are on their
+BMT 2026 Online page on [ContestDojo], under Student Information: use
+**Individual Round and Guts Round** for the tests and **Activities** for the
+activities.
+
+![The Individual Round and Guts Round and Activities fields on a student's ContestDojo registration form, each showing a Zoom link and password](/assets/bmt-2026/zoom-links.png)
+
 {% alert(title="Camera Requirement", status="info") %}
 Cameras are required for each student. Your camera must show your face, hands,
 and workspace at all times, and your microphone must stay on and unmuted unless
