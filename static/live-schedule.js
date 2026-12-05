@@ -31,7 +31,7 @@
       a.querySelector("strong").textContent = /[.!?:]$/.test(title) ? title : `${title}.`;
       a.querySelector(".b").textContent = text(u.body);
       const t = a.querySelector("time"), d = new Date(u.date);
-      if (isNaN(d)) t.textContent = ""; else { t.dateTime = u.date; t.textContent = `${clock.format(d)} PT`; }
+      if (isNaN(d)) t.textContent = ""; else { t.dateTime = u.date; t.textContent = `Posted ${clock.format(d)} PT`; }
       if (/^https:\/\/live\.berkeley\.mt\//.test(u.url || "")) a.href = u.url;
       a.classList.toggle("urgent", u.urgent === true);
       a.querySelector("i").className = `bi ${u.urgent === true ? "bi-exclamation-triangle-fill" : "bi-megaphone-fill"}`;

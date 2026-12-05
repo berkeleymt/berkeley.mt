@@ -12,7 +12,8 @@
 .lsched .alert i{color:#d97706}
 .lsched .alert:hover{background:#fde68a}
 .lsched .alert[hidden]{display:none}
-.lsched .alert time{color:#92400e;opacity:.75;white-space:nowrap}
+.lsched .alert time{display:block;font-size:12px;line-height:16px;color:#92400e;opacity:.8}
+.lsched .alert time:empty{display:none}
 .lsched .alert.urgent{background:#fee2e2;border-color:#fca5a5;color:#7f1d1d}
 .lsched .alert.urgent i{color:#dc2626}
 .lsched .alert.urgent:hover{background:#fecaca}
