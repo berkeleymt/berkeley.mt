@@ -62,13 +62,13 @@
 
 {% block content %}
 
-{# Top card: "schedule" shows the day-of Live schedule; "glance" shows the At a Glance preview for the next event. #}
+{# Top card: "schedule" shows the day-of Live schedule; "glance" shows the At a Glance preview for the next event; "none" hides it. #}
 {# Switch back to "glance" (and point it at the next event's data) once the event is over. #}
-{% set home_card = "schedule" %}
+{% set home_card = "none" %}
 {% if home_card == "schedule" %}
 {% set s = load_data(path="data/bmt-2026-online-schedule.toml") %}
 {% include "partials/live_schedule.html" %}
-{% else %}
+{% elif home_card == "glance" %}
 {% set glance = load_data(path="data/bmt-2026-online-at-a-glance.toml") %}
 <link rel="stylesheet" href="{{ get_url(path='at-a-glance.css') }}">
 <div class="glance not-prose" data-mode="slim" data-href="/bmt-2026-online/at-a-glance/"><script type="application/json">{{ glance | json_encode | safe }}</script></div>
