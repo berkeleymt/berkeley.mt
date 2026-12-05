@@ -111,7 +111,7 @@ async function checkout(req, env, origin) {
   const f = new URLSearchParams({
     "mode": "payment",
     "success_url": `${origin}/store/?paid=1`,
-    "cancel_url": `${origin}/store/`,
+    "cancel_url": `${origin}/store/?canceled=${id}`,
     "expires_at": t + HOLD_SECONDS,
     "client_reference_id": id,
     "metadata[order]": id,
@@ -143,6 +143,18 @@ async function checkout(req, env, origin) {
   }
   await db.prepare("UPDATE orders SET session = ? WHERE id = ?").bind(s.body.id, id).run();
   return json({ url: s.body.url }, 200, origin);
+}
+
+// Stripe's back link: expire the session so the shopper's held stock comes back right away.
+async function cancel(req, env, origin) {
+  let body;
+  try { body = await req.json(); } catch { return json({ error: "Bad JSON" }, 400, origin); }
+  const o = typeof body.id === "string" && await env.DB.prepare("SELECT * FROM orders WHERE id = ? AND status = 'held'").bind(body.id).first();
+  if (o?.session) {
+    const r = await stripe(env, `checkout/sessions/${o.session}/expire`, { method: "POST" });
+    if (r.ok && r.body.status === "expired") await release(env.DB, o.id, JSON.parse(o.take));
+  }
+  return json(await readStock(env.DB), 200, origin);
 }
 
 // Returns an order's stock. Safe to call twice: only a still-held order gives stock back.
@@ -234,17 +246,17 @@ async function admin(req, env, url) {
     let msg = "";
     try {
       if (url.pathname === "/admin/stock") {
-        const id = f.get("product"), size = f.get("size"), shelf = Number(f.get("shelf"));
+        const id = f.get("product"), size = f.get("size"), shelf = Number(f.get("shelf")), was = Number(f.get("was"));
         if (!CATALOG[id] || id === "mystery" || !CATALOG[id].sizes.includes(size) || !Number.isInteger(shelf) || shelf < 0) throw new Error("Bad count");
-        const { held, toPack } = committed(orders);
-        const qty = shelf - (held[id + "|" + size] || 0) - (toPack[id + "|" + size] || 0);
-        if (qty < 0) throw new Error(`${label(id, size)}: ${shelf} on the shelf is less than what's in open checkouts or waiting to be packed.`);
-        const cur = (await db.prepare("SELECT qty FROM stock WHERE product = ? AND size = ?").bind(id, size).first())?.qty ?? 0;
+        if (f.get("was") === null || !Number.isInteger(was)) throw new Error("Reload the stock page and try again.");
+        // Apply the change from the shelf count shown on the page, so checkouts since then aren't undone.
+        const delta = shelf - was;
         await db.batch([
-          db.prepare("INSERT INTO stock (product, size, qty) VALUES (?, ?, ?) ON CONFLICT DO UPDATE SET qty = excluded.qty").bind(id, size, qty),
+          db.prepare("INSERT OR IGNORE INTO stock (product, size, qty) VALUES (?, ?, 0)").bind(id, size),
+          db.prepare("UPDATE stock SET qty = qty + ? WHERE product = ? AND size = ?").bind(delta, id, size),
           ...(isShirt(id) ? [
             db.prepare("INSERT OR IGNORE INTO pool (size, free) VALUES (?, 0)").bind(size),
-            db.prepare("UPDATE pool SET free = free + ? WHERE size = ?").bind(qty - cur, size),
+            db.prepare("UPDATE pool SET free = free + ? WHERE size = ?").bind(delta, size),
           ] : []),
         ]);
         msg = `Saved ${label(id, size)}: ${shelf} on the shelf.`;
@@ -253,7 +265,7 @@ async function admin(req, env, url) {
         if (!o) throw new Error("Order not found or already packed");
         const picks = f.getAll("pick");
         const need = JSON.parse(o.items).filter(i => i.id === "mystery").flatMap(i => Array(i.qty).fill(i.size));
-        if (picks.length !== need.length || picks.some(p => !SHIRTS.includes(p))) throw new Error("Pick a design for every mystery shirt");
+        if (picks.length !== need.length || picks.some((p, i) => !SHIRTS.includes(p) || !CATALOG[p].sizes.includes(need[i]))) throw new Error("Pick a design for every mystery shirt");
         const counts = {};
         need.forEach((size, i) => counts[picks[i] + "|" + size] = (counts[picks[i] + "|" + size] || 0) + 1);
         const unpacked = "EXISTS (SELECT 1 FROM orders WHERE id = ? AND status = 'paid' AND packed = 0)";
@@ -275,7 +287,7 @@ async function admin(req, env, url) {
       }
     } catch (e) {
       msg = !/CHECK constraint/i.test(String(e.message)) ? e.message
-        : url.pathname === "/admin/stock" ? "That's fewer shirts in this size than mystery shirts waiting to be packed."
+        : url.pathname === "/admin/stock" ? `${label(f.get("product"), f.get("size"))}: ${f.get("shelf")} on the shelf is less than what's in open checkouts or waiting to be packed (including mystery shirts).`
         : "The stock page shows fewer of that design than you picked. Recount it first.";
     }
     return Response.redirect(`${url.origin}/admin?msg=${encodeURIComponent(msg)}`, 303);
@@ -287,9 +299,10 @@ async function admin(req, env, url) {
 
   if (url.pathname === "/admin/manifest.csv") {
     const csv = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const safe = v => String(v ?? "").replace(/^[=+\-@\t\r]/, "'$&"); // shopper text can't become a spreadsheet formula
     const rows = [["order", "paid", "name", "email", "phone", "delivery", "address", "items", "extra"],
       ...toPack.map(o => { const c = JSON.parse(o.customer);
-        return [o.id.slice(0, 8), new Date(o.paid_at * 1000).toISOString().slice(0, 10), c.name, c.email, c.phone, o.delivery, fmtAddr(c.address), itemLines(JSON.parse(o.items)).join("; "), FREEBIE]; })];
+        return [o.id.slice(0, 8), new Date(o.paid_at * 1000).toISOString().slice(0, 10), safe(c.name), safe(c.email), safe(c.phone), o.delivery, safe(fmtAddr(c.address)), itemLines(JSON.parse(o.items)).join("; "), FREEBIE]; })];
     return new Response(rows.map(r => r.map(csv).join(",")).join("\n"), {
       headers: { "content-type": "text/csv", "content-disposition": "attachment; filename=bmt-store-manifest.csv", "cache-control": "no-store" },
     });
@@ -304,7 +317,7 @@ async function admin(req, env, url) {
     p.sizes.map(s => { const k = id + "|" + s;
       const shelf = id === "mystery" ? "" : (st.stock[id]?.[s] ?? 0) + (held[k] || 0) + (unpacked[k] || 0);
       return `<tr><td>${esc(s)}</td><td><b>${avail(st, id, s)}</b></td><td>${held[k] || 0}</td><td>${unpacked[k] || 0}</td><td>${sold[k] || 0}</td><td>${id === "mystery" ? "" :
-        `<form method="post" action="/admin/stock"><input type="hidden" name="product" value="${esc(id)}"><input type="hidden" name="size" value="${esc(s)}"><input name="shelf" type="number" min="0" value="${shelf}"> <button>Save</button></form>`}</td></tr>`; }).join("")).join("");
+        `<form method="post" action="/admin/stock"><input type="hidden" name="product" value="${esc(id)}"><input type="hidden" name="size" value="${esc(s)}"><input type="hidden" name="was" value="${shelf}"><input name="shelf" type="number" min="0" value="${shelf}"> <button>Save</button></form>`}</td></tr>`; }).join("")).join("");
   const orderCard = o => { const c = JSON.parse(o.customer || "{}"), items = JSON.parse(o.items);
     const mysteries = items.filter(i => i.id === "mystery").flatMap(i => Array(i.qty).fill(i.size));
     return `<div class="card"><b>#${esc(o.id.slice(0, 8))}</b> · ${new Date((o.paid_at || o.created) * 1000).toLocaleString("en-US", { timeZone: "America/Los_Angeles" })} · $${((o.total || 0) / 100).toFixed(2)}
@@ -313,7 +326,7 @@ async function admin(req, env, url) {
       ${o.packed ? `<div>Packed${o.picks && JSON.parse(o.picks).length ? ": mystery = " + JSON.parse(o.picks).map(p => `${esc(p.size)} ${esc(CATALOG[p.product].name)}`).join(", ") : ""}
         <form method="post" action="/admin/unpack" style="display:inline"><input type="hidden" name="id" value="${esc(o.id)}"><button>Undo</button></form></div>`
       : `<form method="post" action="/admin/pack"><input type="hidden" name="id" value="${esc(o.id)}">${mysteries.map(s =>
-        `<label>Mystery ${esc(s)} packed as <select name="pick" required><option value="">choose…</option>${SHIRTS.map(p => `<option value="${p}">${esc(CATALOG[p].name)}</option>`).join("")}</select></label><br>`).join("")}
+        `<label>Mystery ${esc(s)} packed as <select name="pick" required><option value="">choose…</option>${SHIRTS.filter(p => CATALOG[p].sizes.includes(s)).map(p => `<option value="${p}">${esc(CATALOG[p].name)}</option>`).join("")}</select></label><br>`).join("")}
         <button>Mark packed</button></form>`}</div>`; };
   const msg = url.searchParams.get("msg");
   const page = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BMT store stock</title>
@@ -347,9 +360,9 @@ export default {
       });
     }
     if (req.method === "GET" && url.pathname === "/stock") return json(await readStock(env.DB), 200, origin);
-    if (req.method !== "POST" || url.pathname !== "/checkout") return json({ error: "Not found" }, 404, origin);
+    if (req.method !== "POST" || !["/checkout", "/cancel"].includes(url.pathname)) return json({ error: "Not found" }, 404, origin);
     if (!allowedOrigin(origin)) return json({ error: "Origin not allowed" }, 403, origin);
-    return checkout(req, env, origin);
+    return url.pathname === "/cancel" ? cancel(req, env, origin) : checkout(req, env, origin);
   },
   async scheduled(_event, env) {
     await reconcile(env);

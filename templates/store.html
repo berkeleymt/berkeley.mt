@@ -256,6 +256,7 @@ async function checkout(btn) {
 if (new URLSearchParams(location.search).has("paid")) {
   document.getElementById("paid").classList.remove("hidden");
   localStorage.removeItem("bmt-cart");
+  history.replaceState(null, "", location.pathname);
 }
 try {
   const saved = JSON.parse(localStorage.getItem("bmt-cart") || "{}");
@@ -275,6 +276,11 @@ document.addEventListener("change", e => {
 render();
 const preload = src => { new Image().src = src; };
 addEventListener("load", () => [...products, tote].filter(p => p.photo).forEach(p => p.views.forEach(v => preload(viewSrc(p, v)))));
-fetch(STORE_API + "/stock").then(r => r.json()).then(d => { applyStock(d); render(); }).catch(() => {});
+const canceled = new URLSearchParams(location.search).get("canceled");
+if (canceled) history.replaceState(null, "", location.pathname);
+(canceled
+  ? fetch(STORE_API + "/cancel", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: canceled }) })
+  : fetch(STORE_API + "/stock")
+).then(r => r.json()).then(d => { applyStock(d); render(); }).catch(() => {});
 </script>
 {% endblock %}

@@ -36,6 +36,11 @@ beforeEach(() => {
     const u = new URL(url);
     if (u.host === "api.resend.com") { emails.push(JSON.parse(init.body)); return new Response("{}"); }
     if (stripeDown) return new Response(JSON.stringify({ error: { message: "down" } }), { status: 500 });
+    if (init.method === "POST" && u.pathname.endsWith("/expire")) {
+      const ss = sessions[u.pathname.split("/").at(-2)];
+      if (ss.status === "open") ss.status = "expired";
+      return new Response(JSON.stringify(ss), { status: ss.status === "expired" ? 200 : 400 });
+    }
     if (init.method === "POST") {
       const id = "cs_" + Object.keys(sessions).length;
       sessions[id] = { id, url: "https://checkout.stripe.com/" + id, status: "open", payment_status: "unpaid", form: new URLSearchParams(init.body) };
@@ -149,13 +154,58 @@ test("paid order: one alert, manifest, packing with mystery picks", async () => 
 
 test("recount sets shelf count net of open orders", async () => {
   await buy([{ id: "bmt-2022-sky", size: "L", qty: 2 }]);
-  const r = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "3" });
+  const r = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "3", was: "4" });
   assert.match(decodeURIComponent(r.headers.get("location")), /Saved/);
   assert.equal(qty("bmt-2022-sky", "L"), 1);
   assert.equal(pool("L"), 46 - 2 - 1);
-  const bad = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "1" });
+  const bad = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "1", was: "3" });
   assert.match(decodeURIComponent(bad.headers.get("location")), /less than/);
   assert.equal(qty("bmt-2022-sky", "L"), 1);
+});
+
+test("recount doesn't undo a checkout that happened after the page loaded", async () => {
+  // Page showed 4 on the shelf; a buyer then holds 2; staff confirms 4.
+  await buy([{ id: "bmt-2022-sky", size: "L", qty: 2 }]);
+  await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "4", was: "4" });
+  assert.equal(qty("bmt-2022-sky", "L"), 2);
+  const r = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "4" });
+  assert.match(decodeURIComponent(r.headers.get("location")), /Reload/);
+});
+
+test("Stripe back link releases the shopper's hold", async () => {
+  await buy([{ id: "bmt-2022-sky", size: "L", qty: 2 }]);
+  const id = env.DB.raw.prepare("SELECT id FROM orders").get().id;
+  assert.match(sessions.cs_0.form.get("cancel_url"), new RegExp(`/store/\\?canceled=${id}$`));
+  const r = await worker.fetch(new Request("https://w.dev/cancel", { method: "POST", headers: { origin: ORIGIN }, body: JSON.stringify({ id }) }), env);
+  assert.equal((await r.json()).stock["bmt-2022-sky"].L, 4);
+  assert.deepEqual(status(), ["released"]);
+  assert.equal(pool("L"), 46);
+});
+
+test("cancel leaves a paid order alone", async () => {
+  await buy([{ id: "bmt-2022-sky", size: "L", qty: 1 }]);
+  pay("cs_0");
+  const id = env.DB.raw.prepare("SELECT id FROM orders").get().id;
+  await worker.fetch(new Request("https://w.dev/cancel", { method: "POST", headers: { origin: ORIGIN }, body: JSON.stringify({ id }) }), env);
+  assert.deepEqual(status(), ["held"]);
+  assert.equal(qty("bmt-2022-sky", "L"), 3);
+});
+
+test("mystery pick must be a design made in that size; manifest neuters formulas", async () => {
+  await buy([{ id: "mystery", size: "3XL", qty: 1 }]);
+  pay("cs_0");
+  sessions.cs_0.customer_details.name = "=HYPERLINK(1)";
+  sessions.cs_0.collected_information.shipping_details.name = "=HYPERLINK(1)";
+  await worker.scheduled({}, env);
+  const id = env.DB.raw.prepare("SELECT id FROM orders").get().id;
+  let r = await adminPost("/admin/pack", { id, pick: "bmmt-2026-aquatic" });
+  assert.match(decodeURIComponent(r.headers.get("location")), /Pick a design/);
+  r = await adminPost("/admin/pack", { id, pick: "bmt-2023-mint" });
+  assert.match(decodeURIComponent(r.headers.get("location")), /marked packed/);
+  assert.equal(qty("bmt-2023-mint", "3XL"), 0);
+  await adminPost("/admin/unpack", { id });
+  const csv = await (await worker.fetch(new Request("https://w.dev/admin/manifest.csv", { headers: auth }), env)).text();
+  assert.match(csv, /"'=HYPERLINK\(1\)"/);
 });
 
 test("admin needs the password and same-origin posts", async () => {
