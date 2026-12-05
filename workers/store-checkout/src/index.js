@@ -3,7 +3,7 @@
 // Secrets: STRIPE_API_KEY, ADMIN_PASSWORD. Optional order emails: RESEND_API_KEY, ALERT_TO, ALERT_FROM.
 
 const SIZES = ["S", "M", "L", "XL", "2XL"];
-const shirt = (name, sizes = SIZES) => ({ name, price: 900, sizes });
+const shirt = (name, sizes = SIZES) => ({ name, price: 1800, sizes });
 const CATALOG = {
   "mystery": { name: "Mystery Shirt", price: 800, sizes: [...SIZES, "3XL"] },
   "bmmt-2026-aquatic": shirt("BmMT 2026 Aquatic Shirt"),
@@ -17,11 +17,11 @@ const CATALOG = {
   "bmmt-2023-purple": shirt("BmMT 2023 Purple Shirt"),
   "bmmt-2023-teal": shirt("BmMT 2023 Teal Shirt"),
   "bmt-2022-sky": shirt("BMT 2022 Sky Blue Shirt"),
-  "tote-bmmt-2026": { name: "BmMT 2026 Tote Bag", price: 1200, sizes: ["One size"] },
+  "tote-bmmt-2026": { name: "BmMT 2026 Tote Bag", price: 2200, sizes: ["One size"] },
 };
 const isShirt = id => id !== "mystery" && !id.startsWith("tote-");
 const SHIRTS = Object.keys(CATALOG).filter(isShirt);
-const SHIPPING = 500;
+const SHIPPING = 600;
 const MAX_QTY = 100;
 const HOLD_SECONDS = 31 * 60; // Stripe requires checkout sessions to last at least 30 minutes
 const FREEBIE = "+1 freebie (your pick) + card";
