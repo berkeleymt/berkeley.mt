@@ -18,4 +18,26 @@
   }
   const run = () => document.querySelectorAll(".lsched").forEach(mark);
   run(); setInterval(run, 30e3);
+
+  // The alert shows live.berkeley.mt's newest update (/updates/latest.json), refreshed every minute.
+  const text = (s) => new DOMParser().parseFromString(s || "", "text/html").documentElement.textContent.trim();
+  const clock = new Intl.DateTimeFormat("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" });
+  async function latest(a) {
+    try {
+      const res = await fetch(a.dataset.latest, { cache: "no-store" });
+      if (!res.ok) return;
+      const u = await res.json(), title = text(u.title);
+      if (!title) { a.hidden = true; return; }
+      a.querySelector("strong").textContent = /[.!?:]$/.test(title) ? title : `${title}.`;
+      a.querySelector(".b").textContent = text(u.body);
+      const t = a.querySelector("time"), d = new Date(u.date);
+      if (isNaN(d)) t.textContent = ""; else { t.dateTime = u.date; t.textContent = `${clock.format(d)} PT`; }
+      if (/^https:\/\/live\.berkeley\.mt\//.test(u.url || "")) a.href = u.url;
+      a.classList.toggle("urgent", u.urgent === true);
+      a.querySelector("i").className = `bi ${u.urgent === true ? "bi-exclamation-triangle-fill" : "bi-megaphone-fill"}`;
+      a.hidden = false;
+    } catch { /* keep whatever is showing */ }
+  }
+  const refresh = () => document.querySelectorAll(".lsched [data-latest]").forEach(latest);
+  refresh(); setInterval(refresh, 60e3);
 })();

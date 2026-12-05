@@ -8,10 +8,10 @@
     </span>
     <i class="bi bi-chevron-right"></i>
   </a>
-  {%- if s.alert %}
-  <a class="alert" href="{{ s.alert.href | default(value=s.live_url) }}">
-    <i class="bi bi-exclamation-triangle-fill"></i>
-    <span><strong>{{ s.alert.title }}.</strong> {{ s.alert.body }}</span>
+  {%- if s.latest_url %}
+  <a class="alert" href="{{ s.live_url }}updates/" data-latest="{{ s.latest_url }}" hidden>
+    <i class="bi bi-megaphone-fill"></i>
+    <span><strong></strong> <span class="b"></span> <time></time></span>
   </a>
   {%- endif %}
   <ol>
