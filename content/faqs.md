@@ -393,7 +393,7 @@ move you and any seats you've already paid for.
 
 </details>
 
-<details id="online-awards">
+<details>
 <summary>Are there awards for the online tournament?</summary>
 
 For online tournaments, the top 50% receive Honorable Mention and the top 20%
