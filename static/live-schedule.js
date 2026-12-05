@@ -5,7 +5,7 @@
   const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   const pacNow = () => { const p = Object.fromEntries(fmt.formatToParts(new Date()).map(x => [x.type, x.value])); return { day: `${p.year}-${p.month}-${p.day}`, hm: `${p.hour}:${p.minute}` }; };
   function mark(el) {
-    const { day, hm } = pacNow(), date = el.dataset.date, rows = [...el.querySelectorAll("li")];
+    const { day, hm } = pacNow(), date = el.dataset.date, rows = [...el.querySelectorAll(":scope > ol > li")];
     const t = day < date ? "00:00" : day > date ? "99:99" : hm;
     let next = null;
     rows.forEach(r => {

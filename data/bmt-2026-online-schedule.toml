@@ -1,5 +1,5 @@
 # Day-of schedule for the home page's Live schedule card (templates/index.html).
-# Copied from live.berkeley.mt's data/schedule.toml; live.berkeley.mt is the source of truth,
+# Copied from live.berkeley.mt's data/schedule.toml (title, times, location, link, description); live.berkeley.mt is the source of truth,
 # so update both when a time moves. Times are 24-hour Pacific.
 
 title = "BMT 2026 Online"
@@ -18,32 +18,46 @@ title = "Opening Ceremony"
 start = "08:30"
 end = "09:00"
 location = "YouTube"
+link = "https://berkeley.mt/youtube"
+link_label = "Open YouTube"
+description = "We go over the schedule and how to use ContestDojo, so please attend. Students who have trouble with ContestDojo later do not get extra time."
 
 [[events]]
 title = "General / Focus"
 start = "09:25"
 end = "11:25"
 location = "ContestDojo, with Zoom open"
+link = "https://contestdojo.com/"
+link_label = "Open ContestDojo"
+description = "Your Zoom link and passcode is in the **Individual Round and Guts Round** fields of your  ContestDojo registration form.\n\nAll students must follow our <u>[Code of Conduct](https://berkeley.mt/assets/code-of-conduct.pdf)</u>.\n\nStudents may be in the same room but must work on their own, each on their own device. Calculators, graph paper, AI, and any other outside resource are not allowed."
 
 [[events]]
 title = "Break"
 start = "11:25"
 end = "12:15"
+description = "Be back on Zoom with your team before 12:15 PM for the Guts Round."
 
 [[events]]
 title = "Guts"
 start = "12:15"
 end = "14:00"
 location = "ContestDojo, with Zoom open"
+link = "https://contestdojo.com/"
+link_label = "Open ContestDojo"
+description = "Your Zoom link and passcode is in the **Individual Round and Guts Round** fields of your  ContestDojo registration form.\n\nAll students must follow our <u>[Code of Conduct](https://berkeley.mt/assets/code-of-conduct.pdf)</u>.\n\nTeammates can share one device or each use their own, and answers sync across the team. Teams are responsible for setting up their own communication to collaborate. The main Zoom room cannot be used for team communication."
 
 [[events]]
 title = "Activities"
 start = "14:00"
 end = "15:00"
 location = "Zoom"
+description = "The Zoom link and passcode is in the **Activities** fields of your  ContestDojo registration form.\n\nOptional activities for students: \n- Integration Bee\n- Estimathon\n- Countdown"
 
 [[events]]
 title = "Closing Ceremony"
 start = "15:00"
 end = "16:00"
 location = "YouTube"
+link = "https://berkeley.mt/youtube"
+link_label = "Open YouTube"
+description = "Top-scoring individuals and teams are announced. Everyone, including coaches, parents, and other spectators, is welcome to watch on YouTube."

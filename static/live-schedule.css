@@ -12,7 +12,20 @@
 .lsched .alert i{color:#d97706}
 .lsched .alert:hover{background:#fde68a}
 .lsched ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
-.lsched li{display:grid;grid-template-columns:9.25rem 1fr auto;gap:8px;align-items:baseline;padding:6px 8px;border-radius:.5rem;font-size:14px;line-height:20px}
+.lsched li{border-radius:.5rem;font-size:14px;line-height:20px}
+.lsched summary{display:grid;grid-template-columns:9.25rem 1fr auto 1rem;gap:8px;align-items:baseline;padding:6px 8px;border-radius:.5rem;cursor:pointer;list-style:none;user-select:none}
+.lsched summary::-webkit-details-marker{display:none}
+.lsched summary:hover{background:rgba(255,255,255,.6)}
+.lsched summary .bi-chevron-down{font-size:12px;color:var(--muted);transition:transform .15s}
+.lsched summary .invisible{visibility:hidden}
+.lsched details[open] .bi-chevron-down{transform:rotate(180deg)}
+.lsched .d{padding:2px 8px 10px calc(9.25rem + 16px);color:#374151;font-size:14px;line-height:20px}
+.lsched .d p,.lsched .d ul{margin:0 0 8px}
+.lsched .d ul{list-style:disc;padding-left:1.25rem}
+.lsched .d a{color:var(--accent-ink);text-decoration:underline}
+.lsched .d a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;background:var(--accent-ink);color:#fff;border-radius:9999px;padding:4px 12px}
+.lsched .d a.btn:hover{background:var(--accent)}
+.lsched .d a.btn i{font-size:12px}
 .lsched li .t{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lsched li .n{font-weight:500}
 .lsched li .l{color:var(--muted);font-size:13px;text-align:right}
@@ -20,9 +33,9 @@
 .lsched li.now{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .lsched li.now .tag.now{display:inline-block;background:#dc2626;color:#fff}
 .lsched li.next .tag.next{display:inline-block;background:var(--bd);color:var(--accent-ink)}
-.lsched li.past{opacity:.5}
+.lsched li.past summary{opacity:.5}
 .lsched .ft{margin-top:10px;font-size:12px;line-height:16px;color:var(--muted)}
 .lsched .ft a{color:var(--accent-ink);font-weight:500}
 .lsched .ft a:hover{text-decoration:underline}
-@media (max-width:640px){.lsched li{grid-template-columns:8.75rem 1fr}.lsched li .l{display:none}}
+@media (max-width:640px){.lsched summary{grid-template-columns:8.75rem 1fr 1rem}.lsched li .l{display:none}.lsched .d{padding-left:8px}}
 @keyframes lsched-pulse{50%{opacity:.3}}
