@@ -9,7 +9,7 @@
 .lsched .hd .bi-chevron-right{transition:transform .15s}
 .lsched .hd:hover .bi-chevron-right{transform:translateX(2px)}
 .lsched ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
-.lsched li{display:grid;grid-template-columns:7.5rem 1fr auto;gap:8px;align-items:baseline;padding:6px 8px;border-radius:.5rem;font-size:14px;line-height:20px}
+.lsched li{display:grid;grid-template-columns:9.25rem 1fr auto;gap:8px;align-items:baseline;padding:6px 8px;border-radius:.5rem;font-size:14px;line-height:20px}
 .lsched li .t{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lsched li .n{font-weight:500}
 .lsched li .l{color:var(--muted);font-size:13px;text-align:right}
@@ -21,5 +21,5 @@
 .lsched .ft{margin-top:10px;font-size:12px;line-height:16px;color:var(--muted)}
 .lsched .ft a{color:var(--accent-ink);font-weight:500}
 .lsched .ft a:hover{text-decoration:underline}
-@media (max-width:640px){.lsched li{grid-template-columns:7.25rem 1fr}.lsched li .l{display:none}}
+@media (max-width:640px){.lsched li{grid-template-columns:8.75rem 1fr}.lsched li .l{display:none}}
 @keyframes lsched-pulse{50%{opacity:.3}}
