@@ -10,6 +10,7 @@ questions!
 
 Regarding awards, competition-wide results and score reports will be made
 available on your ContestDojo account on Monday or Tuesday morning. They will
-not be announced synchronously or live-streamed.
+not be announced synchronously or live-streamed. Please see our
+[FAQ](/faqs/#online-awards) to see how awards work for our online tournaments.
 
 We apologize for this delay and we thank you for your patience!
