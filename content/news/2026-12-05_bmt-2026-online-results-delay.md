@@ -13,4 +13,6 @@ available on your ContestDojo account on Monday or Tuesday morning. They will
 not be announced synchronously or live-streamed. Please see our
 [FAQ](/faqs/#online-competitions) to see how awards work for our online tournaments.
 
-We apologize for this delay and we thank you for your patience!
+In the meantime, if you have thoughts on our tournament, please let us know at
+[berkeley.mt/feedback](/feedback). We apologize for this delay and we thank you
+for your patience!
