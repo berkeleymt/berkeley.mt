@@ -126,8 +126,8 @@ activities.
 
 {% alert(title="Camera Requirement", status="info") %}
 Cameras are required for each student. Your camera must show your face, hands,
-and workspace at all times, and your microphone must stay on and unmuted unless
-a proctor says otherwise. Those without cameras during the competition will not
+and workspace at all times, and your microphone must stay on unless a proctor
+says otherwise. Those without cameras during the competition will not
 be eligible for any honorable mentions. See our
 [Code of Conduct](/assets/code-of-conduct.pdf) for all online testing rules.
 {% end %}
@@ -187,6 +187,9 @@ before the event. Key rules for online events:
 - **Stay verifiable.** Keep your camera and microphone on, stay in the testing
   window, report disconnects to a proctor right away, and respond to proctor
   requests.
+- **Only relevant websites open.** Only websites needed for the round (such
+  as ContestDojo and Zoom) may be open, even in the background. Close all other
+  tabs, windows, and apps before the round starts.
 - **Keep exam content private.** Do not share exam content, screenshots, or
   links with anyone outside your team, during or after the competition.
 - **Be respectful.** The Zoom and YouTube chats are monitored. You are
