@@ -62,8 +62,8 @@
   {%- if event.online %}
   "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
   "location": {
-    "@type": "VirtualLocation",
-    "url": {{ event.join_url | default(value=event_url) | json_encode | safe }}
+    "@type": "VirtualLocation"{% if event.join_url %},
+    "url": {{ event.join_url | json_encode | safe }}{% endif %}
   },
   {%- else %}
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
