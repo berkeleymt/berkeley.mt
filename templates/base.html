@@ -55,8 +55,9 @@
   <meta name="twitter:image" content="{{ image | safe }}" />
   {% endif %}
 
-  {% if page.path %}
-  <meta property="og:url" content="{% if page.permalink is starting_with("/") %}{{ config.extra.site_url ~ page.permalink | safe }}{% else %}{{ page.permalink | safe }}{% endif %}" />
+  {% set og_url = section.permalink | default(value=page.permalink | default(value="")) %}
+  {% if og_url %}
+  <meta property="og:url" content="{% if og_url is starting_with("/") %}{{ config.extra.site_url ~ og_url | safe }}{% else %}{{ og_url | safe }}{% endif %}" />
   {% endif %}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Berkeley Math Tournament" />
