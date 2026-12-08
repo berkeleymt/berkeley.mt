@@ -11,9 +11,8 @@ as we have completed this process.
 
 We realize that some parents, coaches, and students are concerned about the
 integrity of our online tournament. By the nature of our online tournament, LLM
-usage and other means of cheating are easier to get away with using during the
-event than at our in-person event, but please know that the BMT team takes
-cheating very seriously.
+usage and other means of cheating are more accessible than at our in-person
+tournament, but please know that the BMT team takes cheating very seriously.
 
 The delay in our score report and results release is due to us having spent the
 last few days combing through large amounts of data and submissions to
