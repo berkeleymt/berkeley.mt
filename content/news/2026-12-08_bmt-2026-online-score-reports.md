@@ -6,8 +6,8 @@ date = 2026-12-08
 To all coaches, students, and parents,
 
 Thank you again for attending BMT 2026 Online! Our team has finished compiling
-results for each student and team. We have really appreciated your continued
-patience as we have completed this process.
+results for each student and team. We have appreciated your continued patience
+as we have completed this process.
 
 We realize that some parents, coaches, and students are concerned about the
 integrity of our online tournament. By the nature of our online tournament, LLM
@@ -22,7 +22,7 @@ best to preserve the fairness of our event, we may not be 100% accurate. As
 such, we have implemented an appeal form in the score reports. For more
 details, please see the score report sections below.
 
-Thank you again to all participants!
+Thank you!
 
 ## Score Reports are Now Available
 
