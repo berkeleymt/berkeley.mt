@@ -58,30 +58,39 @@ sponsors = [
 +++
 
 
-## Don’t miss out on contest news! <span id="mailing-list" style="scroll-margin-top: 150px;">
-</span>
+## Don’t miss out on contest news! 
 
-Receive tournament announcements, registration deadlines, info on pre-tournament
+<span id="mailing-list" class="scroll-mt-24 md:scroll-mt-32 lg:scroll-mt-[200px]"></span>
+Receive tournament announcements, registration deadlines, info on pre-tournament 
 activities, and other math competition opportunities! 
 
-<div id="mc_embed_shell">
-    <link href="//cdn-images.mailchimp.com/embedcode/classic-061523.css" rel="stylesheet" type="text/css">
-<div id="mc_embed_signup">
-    <form action="https://berkeley.us7.list-manage.com/subscribe/post?u=24d4cef68c36baccb820775ad&amp;id=385ee9d1d1&amp;f_id=001dd0e4f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate !m-0" target="_self" novalidate="">
-        <div id="mc_embed_signup_scroll">
-            <div class="mc-field-group !w-full">
-                <div class="grid grid-cols-[auto_1fr] items-center gap-3 sm:flex sm:flex-row sm:items-center">
-                    <label for="mce-EMAIL" class="!m-0 whitespace-nowrap">Email Address <span class="asterisk">*</span></label>
-                    <input type="email" name="EMAIL" class="required email !w-full sm:!w-64 !h-10 !px-2 !border !border-gray-400 !rounded" id="mce-EMAIL" required="" value="">
-                    <input type="submit" name="subscribe" id="mc-embedded-subscribe" class="!inline-block !w-auto !col-start-2 justify-self-start sm:!col-auto !h-10 !bg-teal-500 hover:!bg-teal-500 !text-white !text-base !font-normal !py-2 !px-4 !rounded !shadow hover:!-translate-y-0.5 hover:!shadow-lg !transition-all cursor-pointer" value="Subscribe" autocomplete="email">
-                </div>
-            </div>
-<div hidden=""><input type="hidden" name="tags" value="1405459"></div>
-        <div id="mce-responses" class="clear">
-            <div class="response" id="mce-error-response" style="display: none;"></div>
-            <div class="response" id="mce-success-response" style="display: none;"></div>
-        </div><div aria-hidden="true" style="position: absolute; left: -5000px;"><input type="text" name="b_24d4cef68c36baccb820775ad_385ee9d1d1" tabindex="-1" value=""></div>
-    </div>
+<form
+  action="https://berkeley.us7.list-manage.com/subscribe/post?u=24d4cef68c36baccb820775ad&amp;id=385ee9d1d1&amp;f_id=001dd0e4f0"
+  method="post"
+  class="grid grid-cols-[auto_1fr] items-center gap-3 sm:flex sm:flex-row sm:items-center"
+>
+  <label for="mce-EMAIL" class="whitespace-nowrap">
+    Email Address <span class="text-red-500">*</span>
+  </label>
+  <input
+    type="email"
+    name="EMAIL"
+    id="mce-EMAIL"
+    autocomplete="email"
+    required
+    class="w-full sm:w-64 h-10 px-2 border border-gray-400 rounded"
+  />
+  <button
+    type="submit"
+    class="w-auto col-start-2 justify-self-start sm:col-auto h-10 bg-teal-500 hover:bg-teal-600 text-white text-base font-normal py-2 px-4 rounded shadow hover:-translate-y-0.5 hover:shadow-lg transition-all cursor-pointer"
+  >
+    Subscribe
+  </button>
+
+  <input type="hidden" name="tags" value="1405459" />
+
+  <div aria-hidden="true" class="absolute -left-[5000px]">
+    <input type="text" name="b_24d4cef68c36baccb820775ad_385ee9d1d1" tabindex="-1" value="" />
+  </div>
 </form>
-</div>
-</div>
+
