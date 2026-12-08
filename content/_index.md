@@ -57,6 +57,7 @@ sponsors = [
 ]
 +++
 
+<div id="mailing-list" style="scroll-margin-top: 100px;">
 ## Don’t miss out on contest news!
 
 Receive tournament announcements, registration deadlines, info on pre-tournament
@@ -81,5 +82,6 @@ activities, and other math competition opportunities!
         </div><div aria-hidden="true" style="position: absolute; left: -5000px;"><input type="text" name="b_24d4cef68c36baccb820775ad_385ee9d1d1" tabindex="-1" value=""></div>
     </div>
 </form>
+</div>
 </div>
 </div>
