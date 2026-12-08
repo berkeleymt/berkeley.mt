@@ -3,7 +3,7 @@ title = "Score Reports and Results Now Available — Thank You for Attending BMT
 date = 2026-12-08
 +++
 
-Hi BMT 2026 Online Participants,
+To all coaches, students, and parents,
 
 Thank you again for attending BMT 2026 Online! Our team has finished compiling
 results for each student and team. We have really appreciated your continued
