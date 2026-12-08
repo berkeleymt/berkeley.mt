@@ -57,8 +57,7 @@ parents may not write appeals on their student's behalf.
 
 ## Results
 
-View the competition-wide results in our
-[results slideshow](/archives/bmt-2026/).
+View the results slideshow [here](/archives/bmt-2026/).
 
 ## Future Events
 
