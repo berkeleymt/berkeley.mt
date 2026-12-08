@@ -31,12 +31,20 @@ their team competed on each of the General, Focus, Power, and Guts rounds
 compared to the other competitors. Your Certificates of Distinctions and/or
 Participation are at the end of the file, following the score report.
 
-## Accessing Score Reports
+### Accessing Score Reports
 
 Students, you can access your score reports by logging in to your
 [ContestDojo](https://contestdojo.com) account and opening the BMT 2026 Online
 event. Coaches, you can view all of your teams' score reports in your
 ContestDojo portal.
+
+### Appealing
+
+If you believe you have been disqualified unfairly, please submit an appeal
+using the appeal form in your score report by **Tuesday, December 15 at 11:59 PM
+PT**. We will not be responding to any emails regarding disqualifications
+outside of this form. The BMT Team will review all appeals and respond within a
+week. All decisions after appeals are final.
 
 ## Results
 
