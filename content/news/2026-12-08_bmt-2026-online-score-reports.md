@@ -44,7 +44,7 @@ please submit an appeal on [this form](https://forms.gle/Lvmm3bDMKVPZLwzL8) by *
 15, 11:59 PM PT**. For each _round_ you want to appeal, you must submit the
 form once. For example, if you wish to appeal both your team's Power Round and
 your Individual Round, you must submit the form two times. If you wish to appeal
-both your Focus Tests, you only need to submit the form once.
+both your focus tests, you only need to submit the form once.
 
 **We will not be responding to any messages regarding disqualifications outside
 of this form.** All communications regarding disqualifications must be sent
