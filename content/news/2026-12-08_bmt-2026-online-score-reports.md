@@ -17,12 +17,12 @@ cheating very seriously.
 
 The delay in our score report and results release is due to us having spent the
 last few days combing through large amounts of data and submissions to
-determine if a student has fairly earned their score.
+determine if a student has fairly earned their score. While we have done our
+best to preserve the fairness of our event, we may not be 100% accurate. As
+such, we have implemented an appeal form in the score reports. For more
+details, please see the score report sections below.
 
-While we have done our best to preserve the fairness of our event, we may not
-be 100% accurate. As such, we have opened an appeal form. We will not be
-responding to any emails regarding disqualifications outside of this form;
-please see our section on score reports for more.
+Thank you again to all participants!
 
 ## Score Reports are Now Available
 
