@@ -41,7 +41,7 @@ ContestDojo portal.
 ### Appealing
 
 If you would like to appeal one of your or your team's disqualified scores,
-please submit an appeal on [this form](APPEAL_FORM_LINK) by **Tuesday, December
+please submit an appeal on [this form](https://forms.gle/Lvmm3bDMKVPZLwzL8) by **Tuesday, December
 15, 11:59 PM PT**. For each round you want to appeal, you must submit the form
 once. For example, if you wish to appeal both your team's Power Round and your
 Individual Round, you must submit the form two times.
