@@ -58,11 +58,11 @@ sponsors = [
 +++
 
 
-## Don’t miss out on contest news!
+## Don’t miss out on contest news! <span id="mailing-list" style="scroll-margin-top: 150px;">
+</span>
 
 Receive tournament announcements, registration deadlines, info on pre-tournament
-activities, and other math competition opportunities! <span id="mailing-list" style="scroll-margin-top: 150px;">
-</span>
+activities, and other math competition opportunities! 
 
 <div id="mc_embed_shell">
     <link href="//cdn-images.mailchimp.com/embedcode/classic-061523.css" rel="stylesheet" type="text/css">
