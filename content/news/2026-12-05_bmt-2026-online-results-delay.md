@@ -9,8 +9,9 @@ team rounds. We hope everyone had an amazing time solving interesting math
 questions!
 
 Regarding awards, competition-wide results and score reports will be made
-available on your ContestDojo account on Monday or Tuesday morning. They will
-not be announced synchronously or live-streamed. Please see our
+available on your ContestDojo account by Tuesday afternoon. We are
+using this time to review contest records for evidence of integrity
+violations. Results will not be announced synchronously or live-streamed. Please see our
 [FAQ](/faqs/#online-competitions) to see how awards work for our online tournaments.
 
 In the meantime, if you have thoughts on our tournament, please let us know at
