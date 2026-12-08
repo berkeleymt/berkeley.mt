@@ -52,10 +52,5 @@ for consistent updates!
 Thank you so much for attending! We are still accepting
 [your feedback](/feedback) at any time!
 
-If you believe you have been disqualified unfairly, please submit an appeal on
-[this form](FORM_LINK) by **Tuesday, December 15 at 11:59 PM PT**. The BMT Team
-will review all appeals and respond within a week. All decisions after appeals
-are final.
-
 Best,<br/>
 Berkeley Math Tournament
