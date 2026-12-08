@@ -68,9 +68,9 @@ problems = "geometry-tiebreaker-problems.pdf"
 #solutions = "geometry-tiebreaker-solutions.pdf"
 +++
 
-Solutions coming soon!
-
 No tiebreakers were held for the General and Calculus tests at BMT 2026.
+
+Solutions coming soon!
 
 {% button_link(href="results.pdf") %} Contest Results {% end %}
 {% button_link(href="results-china.pdf") %} Contest Results (China) {% end %}
