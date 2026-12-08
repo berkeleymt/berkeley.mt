@@ -38,6 +38,11 @@ Students, you can access your score reports by logging in to your
 event. Coaches, you can view all of your teams' score reports in your
 ContestDojo portal.
 
+## Results
+
+View the competition-wide results in our
+[results slideshow](RESULTS_SLIDESHOW_LINK).
+
 ## Future Events
 
 If you are interested in future BMT events and opportunities, you can join
