@@ -40,11 +40,20 @@ ContestDojo portal.
 
 ### Appealing
 
-If you believe you have been disqualified unfairly, please submit an appeal
-using the appeal form in your score report by **Tuesday, December 15 at 11:59 PM
-PT**. We will not be responding to any emails regarding disqualifications
-outside of this form. The BMT Team will review all appeals and respond within a
-week. All decisions after appeals are final.
+If you would like to appeal one of your or your team's disqualified scores,
+please submit an appeal on [this form](APPEAL_FORM_LINK) by **Tuesday, December
+15, 11:59 PM PT**. For each round you want to appeal, you must submit the form
+once. For example, if you wish to appeal both your team's Power Round and your
+Individual Round, you must submit the form two times.
+
+**We will not be responding to any messages regarding disqualifications outside
+of this form.** All communications regarding disqualifications must be sent
+through this form. Emails sent to us will not be considered appeals and will
+receive no response. The BMT Team will review all appeals and respond within
+one to two weeks. **All decisions after appeals are final.**
+
+Only participating students are allowed to submit appeal forms. Coaches and
+parents may not write appeals on their student's behalf.
 
 ## Results
 
