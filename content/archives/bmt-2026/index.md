@@ -74,3 +74,4 @@ Solutions coming soon!
 
 {% button_link(href="results.pdf") %} Contest Results {% end %}
 {% button_link(href="results-china.pdf") %} Contest Results (China) {% end %}
+{% button_link(href="results-online.pdf") %} Contest Results (Online) {% end %}
