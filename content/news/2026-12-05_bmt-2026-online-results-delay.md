@@ -1,6 +1,9 @@
 +++
 title = "BMT 2026 Online Results Delay"
 date = 2026-12-05
+
+[extra]
+announcement = false
 +++
 
 Thank you to everyone who participated in BMT 2026 Online! We were glad to see
