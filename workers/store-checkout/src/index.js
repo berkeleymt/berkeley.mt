@@ -18,8 +18,13 @@ const CATALOG = {
   "bmmt-2023-teal": shirt("BmMT 2023 Teal Shirt"),
   "bmt-2022-sky": shirt("BMT 2022 Sky Blue Shirt"),
   "tote-bmmt-2026": { name: "BmMT 2026 Tote Bag", price: 2200, sizes: ["One size"] },
+  // Hidden: counted on the stock page but not sold or shown on /store yet.
+  "bmt-2026-berry": { ...shirt("BMT 2026 Berry Shirt"), hidden: true },
+  "bmt-2026-daisy": { ...shirt("BMT 2026 Daisy Shirt"), hidden: true },
+  "tote-bmt-2026": { name: "BMT 2026 Tote Bag", price: 2200, sizes: ["One size"], hidden: true },
 };
-const isShirt = id => id !== "mystery" && !id.startsWith("tote-");
+// Hidden shirts stay out of the mystery pool until they're listed.
+const isShirt = id => id !== "mystery" && !id.startsWith("tote-") && !CATALOG[id].hidden;
 const SHIRTS = Object.keys(CATALOG).filter(isShirt);
 const SHIPPING = 600;
 const MAX_QTY = 100;
@@ -48,7 +53,7 @@ const label = (id, size) => CATALOG[id].sizes.length > 1 ? `${CATALOG[id].name} 
 async function readStock(db) {
   const [s, p] = await db.batch([db.prepare("SELECT product, size, qty FROM stock"), db.prepare("SELECT size, free FROM pool")]);
   const stock = {}, pool = {};
-  for (const r of s.results) (stock[r.product] ??= {})[r.size] = r.qty;
+  for (const r of s.results) if (!CATALOG[r.product]?.hidden) (stock[r.product] ??= {})[r.size] = r.qty;
   for (const r of p.results) pool[r.size] = r.free;
   return { stock, pool };
 }
@@ -74,7 +79,7 @@ async function checkout(req, env, origin) {
   const merged = new Map();
   for (const it of raw) {
     const p = CATALOG[it.id], qty = Number(it.qty);
-    if (!p || !p.sizes.includes(it.size) || !Number.isInteger(qty) || qty < 1) return json({ error: "Invalid item" }, 400, origin);
+    if (!p || p.hidden || !p.sizes.includes(it.size) || !Number.isInteger(qty) || qty < 1) return json({ error: "Invalid item" }, 400, origin);
     const k = it.id + "|" + it.size;
     merged.set(k, { id: it.id, size: it.size, qty: (merged.get(k)?.qty || 0) + qty });
   }
@@ -324,7 +329,7 @@ async function admin(req, env, url) {
   const { held, toPack: unpacked } = committed(orders);
   const sold = {};
   for (const o of orders) if (o.status === "paid") for (const i of JSON.parse(o.items)) sold[i.id + "|" + i.size] = (sold[i.id + "|" + i.size] || 0) + i.qty;
-  const stockRows = Object.entries(CATALOG).map(([id, p]) => `<tr><th colspan="6" class="l">${esc(p.name)}${id === "mystery" ? " <small>(sells from all shirts in that size)</small>" : ""}</th></tr>` +
+  const stockRows = Object.entries(CATALOG).map(([id, p]) => `<tr><th colspan="6" class="l">${esc(p.name)}${id === "mystery" ? " <small>(sells from all shirts in that size)</small>" : p.hidden ? " <small>(hidden from the store)</small>" : ""}</th></tr>` +
     p.sizes.map(s => { const k = id + "|" + s;
       const shelf = id === "mystery" ? "" : (st.stock[id]?.[s] ?? 0) + (held[k] || 0) + (unpacked[k] || 0);
       return `<tr><td>${esc(s)}</td><td><b>${avail(st, id, s)}</b></td><td>${held[k] || 0}</td><td>${unpacked[k] || 0}</td><td>${sold[k] || 0}</td><td>${id === "mystery" ? "" :
