@@ -239,3 +239,17 @@ test("rejects bad carts and other sites", async () => {
   const s = await worker.fetch(new Request("https://w.dev/stock", { headers: { origin: ORIGIN } }), env);
   assert.equal((await s.json()).pool.S, 37);
 });
+
+test("hidden BMT 2026 items: counted on the stock page, not sold, listed or in the mystery pool", async () => {
+  const pub = await (await worker.fetch(new Request("https://w.dev/stock"), env)).json();
+  assert.equal(pub.stock["bmt-2026-daisy"], undefined);
+  assert.equal(pub.stock["tote-bmt-2026"], undefined);
+  assert.equal(pool("M"), 43);
+  assert.equal((await buy([{ id: "bmt-2026-daisy", size: "M", qty: 1 }])).status, 400);
+  const html = await (await worker.fetch(new Request("https://w.dev/admin", { headers: auth }), env)).text();
+  assert.match(html, /BMT 2026 Tote Bag <small>\(hidden from the store\)/);
+  const r = await adminPost("/admin/stock", { product: "bmt-2026-daisy", size: "L", shelf: "18", was: "19", qty: "19" });
+  assert.match(decodeURIComponent(r.headers.get("location")), /Saved/);
+  assert.equal(qty("bmt-2026-daisy", "L"), 18);
+  assert.equal(pool("L"), 46);
+});
