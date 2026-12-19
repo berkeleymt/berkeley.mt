@@ -3,9 +3,9 @@
 // Secrets: STRIPE_API_KEY, ADMIN_PASSWORD. Optional order emails: RESEND_API_KEY, ALERT_TO, ALERT_FROM.
 
 const SIZES = ["S", "M", "L", "XL", "2XL"];
-const shirt = (name, sizes = SIZES) => ({ name, price: 1800, sizes });
+const shirt = (name, sizes = SIZES) => ({ name, price: 1500, sizes });
 const CATALOG = {
-  "mystery": { name: "Mystery Shirt", price: 1800, sizes: [...SIZES, "3XL"] },
+  "mystery": { name: "Mystery Shirt", price: 1500, sizes: [...SIZES, "3XL"] },
   "bmmt-2026-aquatic": shirt("BmMT 2026 Aquatic Shirt"),
   "bmmt-2025-violet": shirt("BmMT 2025 Violet Shirt"),
   "bmmt-2025-blackberry": shirt("BmMT 2025 Blackberry Shirt"),
