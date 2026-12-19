@@ -3,9 +3,9 @@
 // Secrets: STRIPE_API_KEY, ADMIN_PASSWORD. Optional order emails: RESEND_API_KEY, ALERT_TO, ALERT_FROM.
 
 const SIZES = ["S", "M", "L", "XL", "2XL"];
-const shirt = (name, sizes = SIZES) => ({ name, price: 1800, sizes });
+const shirt = (name, sizes = SIZES) => ({ name, price: 1500, sizes });
 const CATALOG = {
-  "mystery": { name: "Mystery Shirt", price: 1800, sizes: [...SIZES, "3XL"] },
+  "mystery": { name: "Mystery Shirt", price: 1300, sizes: [...SIZES, "3XL"] },
   "bmmt-2026-aquatic": shirt("BmMT 2026 Aquatic Shirt"),
   "bmmt-2025-violet": shirt("BmMT 2025 Violet Shirt"),
   "bmmt-2025-blackberry": shirt("BmMT 2025 Blackberry Shirt"),
@@ -17,11 +17,11 @@ const CATALOG = {
   "bmmt-2023-purple": shirt("BmMT 2023 Purple Shirt"),
   "bmmt-2023-teal": shirt("BmMT 2023 Teal Shirt"),
   "bmt-2022-sky": shirt("BMT 2022 Sky Blue Shirt"),
-  "tote-bmmt-2026": { name: "BmMT 2026 Tote Bag", price: 2200, sizes: ["One size"] },
+  "tote-bmmt-2026": { name: "BmMT 2026 Tote Bag", price: 2000, sizes: ["One size"] },
   // Hidden: counted on the stock page but not sold or shown on /store yet.
   "bmt-2026-berry": { ...shirt("BMT 2026 Berry Shirt"), hidden: true },
   "bmt-2026-daisy": { ...shirt("BMT 2026 Daisy Shirt"), hidden: true },
-  "tote-bmt-2026": { name: "BMT 2026 Tote Bag", price: 2200, sizes: ["One size"], hidden: true },
+  "tote-bmt-2026": { name: "BMT 2026 Tote Bag", price: 2000, sizes: ["One size"], hidden: true },
 };
 // Hidden shirts stay out of the mystery pool until they're listed.
 const isShirt = id => id !== "mystery" && !id.startsWith("tote-") && !CATALOG[id].hidden;
