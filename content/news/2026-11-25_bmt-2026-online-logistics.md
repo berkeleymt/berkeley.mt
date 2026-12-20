@@ -102,7 +102,7 @@ below:
 | 3:00 – 4:00 PM         | Closing Ceremony           |
 
 **Ceremonies on YouTube.** The Opening and Closing Ceremonies will be streamed on
-our [YouTube channel](https://berkeley.mt/youtube). Everyone is welcome to
+our [YouTube channel](https://berkeley.mt/youtube/). Everyone is welcome to
 watch, including coaches, parents, and other spectators.
 
 **Tests on ContestDojo.** Students take the Individual Round and Guts Round on
@@ -249,7 +249,7 @@ student accounts; no further action is required from coaches on the day of the
 event. As long as all of your students are successfully registered (placed on a
 team and their waivers are signed), then you are all set! Everyone, including
 coaches, parents, and other spectators, is welcome to watch the Opening and
-Closing Ceremonies on our [YouTube channel](https://berkeley.mt/youtube), and
+Closing Ceremonies on our [YouTube channel](https://berkeley.mt/youtube/), and
 coaches and parents can follow the rest of the event on
 [live.berkeley.mt](https://live.berkeley.mt/?lp).
 

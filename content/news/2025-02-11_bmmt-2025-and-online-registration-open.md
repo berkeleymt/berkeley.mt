@@ -17,13 +17,13 @@ To preserve fairness, **You may only register for one of these tournaments.**
 ## BmMT 2025
 Follow the links below for event details and the registration portal.
 
-{% button_link(href="/events/bmmt-2025") %} Event Details {% end %}
+{% button_link(href="/events/bmmt-2025/") %} Event Details {% end %}
 {% button_link(href="https://contestdojo.com/") %} Register on ContestDojo
 {% end %}
 
 ## BmMT 2025 Online 
 Follow the links below for event details and the registration portal.
 
-{% button_link(href="/events/bmmt-2025-online") %} Event Details {% end %}
+{% button_link(href="/events/bmmt-2025-online/") %} Event Details {% end %}
 {% button_link(href="https://contestdojo.com/") %} Register on ContestDojo
 {% end %}

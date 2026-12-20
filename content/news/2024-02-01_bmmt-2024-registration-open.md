@@ -13,6 +13,6 @@ be held on UC Berkeley Campus on April 14, 2024.
 
 Follow the links below for event details and the registration portal.
 
-{% button_link(href="/events/bmmt-2024") %} Event Details {% end %}
+{% button_link(href="/events/bmmt-2024/") %} Event Details {% end %}
 {% button_link(href="https://contestdojo.com/") %} Register on ContestDojo
 {% end %}

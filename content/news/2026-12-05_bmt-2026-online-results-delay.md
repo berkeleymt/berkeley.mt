@@ -18,5 +18,5 @@ violations. Results will not be announced synchronously or live-streamed. Please
 [FAQ](/faqs/#online-competitions) to see how awards work for our online tournaments.
 
 In the meantime, if you have thoughts on our tournament, please let us know at
-[berkeley.mt/feedback](/feedback). We apologize for this delay and we thank you
+[berkeley.mt/feedback](/feedback/). We apologize for this delay and we thank you
 for your patience!

@@ -15,7 +15,7 @@ Thank you for registering for BmMT 2025 on Saturday, April 12, 2025! This yearâ€
 
 <!-- more -->
 
-{% button_link(href="/events/bmmt-2025") %} Event Details {% end %}
+{% button_link(href="/events/bmmt-2025/") %} Event Details {% end %}
 
 ## Registration Reminders
 
@@ -78,4 +78,4 @@ BmMT Organizers
 
 [ContestDojo Guide]: https://docs.berkeley.mt/s/contestdojo-guide
 [Teammate Finder]: https://docs.google.com/spreadsheets/d/1aoqwgLwDTWCMGTfLeQulcXZOD1WFGCsXztG1TJAKPVc/edit?gid=0#gid=0
-[Event Page]: /events/bmmt-2025
+[Event Page]: /events/bmmt-2025/

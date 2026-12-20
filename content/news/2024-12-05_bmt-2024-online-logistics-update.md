@@ -20,8 +20,8 @@ here as well.
 Reminder that the time of the event is Saturday, December 7, 2024 at 10:00 AM US
 Pacific Time (UTC–8).
 
-{% button_link(href="/events/bmt-2024-online") %} Event Details {% end %}
-{% button_link(href="/news/bmt-2024-online-logistics") %} Previous Logistics
+{% button_link(href="/events/bmt-2024-online/") %} Event Details {% end %}
+{% button_link(href="/news/bmt-2024-online-logistics/") %} Previous Logistics
 Post {% end %}
 
 ## Discord Server

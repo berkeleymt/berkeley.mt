@@ -15,7 +15,7 @@ We will be sending out a detailed day-of logistics email sometime in the next we
 
 <!-- more -->
 
-{% button_link(href="/events/bmt-2024") %} Event Details {% end %}
+{% button_link(href="/events/bmt-2024/") %} Event Details {% end %}
 
 ## Food
 
@@ -72,4 +72,4 @@ BMT Organizers
 
 [ContestDojo Guide]: https://docs.berkeley.mt/s/contestdojo-guide
 [Teammate Finder]: https://docs.google.com/spreadsheets/d/1u5m7o9AKRmRdWDF1NqUc9Hs3rYGWKwtpREvVAGL5YvE/edit?usp=sharingg
-[Event Page]: /events/bmt-2024
+[Event Page]: /events/bmt-2024/

@@ -26,7 +26,7 @@ a coach for a team participating in the event!
 
 <!-- more -->
 
-{% button_link(href="/events/bmmt-2026-online") %} Event Details {% end %}
+{% button_link(href="/events/bmmt-2026-online/") %} Event Details {% end %}
 
 ## Important Information
 

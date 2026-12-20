@@ -12,7 +12,7 @@ there! Registration will open on **Monday, September 16 at 9:00 AM PT**. This
 year, registration will take place in two phases to give smaller organizations
 an opportunity to register.
 
-{% button_link(href="/events/bmt-2024") %}
+{% button_link(href="/events/bmt-2024/") %}
 BMT 2024 Event Page
 {% end %}
 
@@ -33,4 +33,4 @@ PM PT on 10/14/2024.
 \*\*For students facing financial hardship, please contact <team@berkeley.mt>
 for a fee waiver.
 
-For more information, visit the [event page](/events/bmt-2024).
+For more information, visit the [event page](/events/bmt-2024/).

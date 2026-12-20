@@ -1,0 +1,28 @@
+{% import "macros.html" as macros %}
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="flex flex-col gap-3">
+  <h1 class="text-3xl font-semibold">
+    {{ macros::newline_break(str=section.title) }}
+  </h1>
+</div>
+
+{% if section.content %}
+<div class="prose">
+  {{ section.content | safe }}
+</div>
+{% endif %}
+
+{% set_global dated_pages = [] %}
+{% for page in section.pages %}
+  {% if page.date %}
+    {% set_global dated_pages = dated_pages | concat(with=page) %}
+  {% endif %}
+{% endfor %}
+{% set dated_pages = dated_pages | sort(attribute="date") | reverse %}
+{{ macros::page_listing(pages=dated_pages) }}
+
+{% endblock %}
