@@ -1,19 +1,28 @@
 {% extends "base.html" %}
 
 {% block canonical %}
-  <link rel="canonical" href="{{ page.extra.url | safe }}">
+  {% set target_url = section.extra.url | default(value=page.extra.url | default(value="/")) %}
+  {% if target_url is starting_with("/") %}
+  {% set canonical_url = config.extra.site_url ~ target_url %}
+  {% else %}
+  {% set canonical_url = target_url %}
+  {% endif %}
+  <link rel="canonical" href="{{ canonical_url | safe }}">
 {% endblock canonical %}
 
 {% block extra_head %}
+  {% set target_url = section.extra.url | default(value=page.extra.url | default(value="/")) %}
+  <meta name="robots" content="noindex">
   <noscript>
-    <meta http-equiv="refresh" content="0; url={{ page.extra.url | safe }}">
+    <meta http-equiv="refresh" content="0; url={{ target_url | safe }}">
   </noscript>
 
   <script>
-    window.location.replace("{{ page.extra.url | safe }}");
+    window.location.replace("{{ target_url | safe }}");
   </script>
 {% endblock extra_head %}
 
 {% block content %}
-  <p>If you are not redirected automatically, follow <a href="{{ page.extra.url | safe }}">this link</a> to be redirected.</p>
+  {% set target_url = section.extra.url | default(value=page.extra.url | default(value="/")) %}
+  <p>If you are not redirected automatically, follow <a href="{{ target_url | safe }}">this link</a> to be redirected.</p>
 {% endblock content %}
