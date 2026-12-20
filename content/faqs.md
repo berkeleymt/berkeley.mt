@@ -1,5 +1,6 @@
 +++
 title = "Frequently Asked Questions"
+updated = 2026-12-19
 aliases = ["/faq"]
 +++
 

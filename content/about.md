@@ -1,5 +1,6 @@
 +++
 title = "About"
+updated = 2026-12-19
 aliases = ["/about-bmt"]
 template = "about.html"
 
