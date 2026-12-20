@@ -83,4 +83,8 @@ individuals to prove their own ability. Any individual currently enrolled in a
 pre-college institute for youth is welcome to compete, and accommodations may be
 made for teams with demonstrated financial need.
 
+BMT is fiscally sponsored by the
+[Bay Area Math Tournament Group](https://bayarea.mt/), a California nonprofit
+public benefit corporation that is tax-exempt under section 501(c)(3).
+
 <!-- team table inserted by templates/about.html -->
