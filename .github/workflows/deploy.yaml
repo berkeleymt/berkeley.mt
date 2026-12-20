@@ -13,8 +13,6 @@ jobs:
     steps:
       - name: Clone repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Install Nix
         uses: DeterminateSystems/determinate-nix-action@v3
@@ -29,8 +27,6 @@ jobs:
         id: indexnow
         continue-on-error: true
         env:
-          BEFORE: ${{ github.event.before }}
-          AFTER: ${{ github.event.after }}
           INDEXNOW_HOST: berkeley.mt
           INDEXNOW_KEY: 5a51d2b16c9c7aba4f9c0b8e0f940389
         run: python3 scripts/indexnow-payload.py result/sitemap.xml >> "$GITHUB_OUTPUT"
