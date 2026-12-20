@@ -8,9 +8,13 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow-payload: ${{ steps.indexnow.outputs.payload }}
     steps:
       - name: Clone repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install Nix
         uses: DeterminateSystems/determinate-nix-action@v3
@@ -20,6 +24,16 @@ jobs:
 
       - name: Build website for production
         run: nix build .#for-production
+
+      - name: Select changed URLs for IndexNow
+        id: indexnow
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+          INDEXNOW_HOST: berkeley.mt
+          INDEXNOW_KEY: 5a51d2b16c9c7aba4f9c0b8e0f940389
+        run: python3 scripts/indexnow-payload.py result/sitemap.xml >> "$GITHUB_OUTPUT"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -49,29 +63,15 @@ jobs:
           remote_user: bmt
           remote_key: ${{ secrets.SSH_PRIVATE_KEY }}
 
-      - name: Submit sitemap URLs to IndexNow
+      - name: Submit changed URLs to IndexNow
+        if: needs.build.outputs.indexnow-payload != ''
         continue-on-error: true
-        shell: bash
         env:
-          INDEXNOW_HOST: berkeley.mt
-          INDEXNOW_KEY: 5a51d2b16c9c7aba4f9c0b8e0f940389
+          INDEXNOW_PAYLOAD: ${{ needs.build.outputs.indexnow-payload }}
         run: |
-          payload=$(curl --fail --silent --show-error --max-time 30 "https://$INDEXNOW_HOST/sitemap.xml" |
-            python3 -c '
-          import json
-          import os
-          import sys
-          import xml.etree.ElementTree as ET
-
-          host = os.environ["INDEXNOW_HOST"]
-          key = os.environ["INDEXNOW_KEY"]
-          sitemap = ET.parse(sys.stdin)
-          urls = [loc.text for loc in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-          print(json.dumps({"host": host, "key": key, "keyLocation": f"https://{host}/{key}.txt", "urlList": urls}))
-          ')
           curl --fail-with-body --silent --show-error --max-time 30 \
             --header 'Content-Type: application/json; charset=utf-8' \
-            --data-binary "$payload" --write-out '\nIndexNow HTTP %{http_code}\n' \
+            --data-binary "$INDEXNOW_PAYLOAD" --write-out '\nIndexNow HTTP %{http_code}\n' \
             https://api.indexnow.org/indexnow
 
   deploy-cf-pages:
