@@ -1,6 +1,6 @@
 +++
 title = "How BMT compares in size with other math tournaments"
-description = "BMT 2026 brought 2,000 students to one campus at UC Berkeley. How that compares with ARML, HMMT, the Stanford Math Tournament, Rose-Hulman, MathCON, UCMAS and the Hua Luogeng Cup, with a source for each number."
+description = "BMT 2026 brought 2,000 students to one campus at UC Berkeley. How that compares with ARML, HMMT, the Stanford Math Tournament, Rose-Hulman, MathCON and the Hua Luogeng Cup, with a source for each number."
 updated = 2026-12-19
 aliases = ["/size"]
 +++
@@ -55,18 +55,11 @@ attendance figure each organizer or a news report has published.
 Each of these is smaller than BMT 2026 at any one site. ARML and Rose-Hulman
 reach a similar total only by adding several sites together.
 
-## Larger events of a different kind
+## A larger exam
 
-Two events have put more students in one place than BMT, and we don't want to
-leave them out.
+One event has put more students in one place than BMT, and we don't want to
+leave it out.
 
-- **UCMAS International Competition.** About 6,000 students aged 6 to 13 from
-  30 countries took part in the 2024 edition, held over two days in the Delhi
-  University Multipurpose Hall
-  ([Business Standard](https://www.business-standard.com/content/press-releases-ani/india-dominates-at-ucmas-international-competition-2024-bags-highest-individual-and-team-trophies-124121900010_1.html),
-  [Deccan Herald](https://www.deccanherald.com/india/india-excels-in-mental-math-skills-secures-maximum-awards-at-ucmas-3318534)).
-  It is an abacus and mental arithmetic contest: each student answers up to 200
-  arithmetic questions in eight minutes.
 - **Hua Luogeng Cup, Chengdu.** In 2014, about 7,000 students sat the
   preliminary round at a single exam site in Chengdu, China
   ([China Education and Research Network](https://www.edu.cn/ji_jiao_news_279/20140317/t20140317_1086693.shtml)).
@@ -84,9 +77,8 @@ individuals working through several rounds of problem-solving tests over a day,
 together at one site. Among events of that kind, we know of none with more
 students at a single site than BMT 2026.
 
-The claim does not cover abacus and mental arithmetic contests such as UCMAS,
-or single-sitting exams such as the Hua Luogeng Cup, which have gathered more
-students in one place. It also counts one site on one day, so contests that are
+The claim does not cover single-sitting exams such as the Hua Luogeng Cup,
+which gathered more students in one place. It also counts one site on one day, so contests that are
 larger in total but spread over many sites, or held online, are not what it
 compares.
 
