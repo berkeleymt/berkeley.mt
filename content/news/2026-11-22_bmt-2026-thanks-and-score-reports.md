@@ -5,7 +5,7 @@ date = 2026-11-22
 
 To all coaches, students, and parents,
 
-Thank you for coming to BMT 2026! With 2,000 students competing on more
+Thank you for coming to BMT 2026! With just under 2,000 students competing on more
 than 400 teams, and a record 328 volunteers helping run the day, this was our
 largest BMT yet. We're truly grateful for all the excitement, enthusiasm, and
 competitive spirit every one of you brought to the tournament.
