@@ -66,7 +66,7 @@ If you are interested in future BMT events and opportunities, you can join
 for consistent updates!
 
 Thank you so much for attending! We are still accepting
-[your feedback](/feedback) at any time!
+[your feedback](/feedback/) at any time!
 
 Best,<br/>
 Berkeley Math Tournament

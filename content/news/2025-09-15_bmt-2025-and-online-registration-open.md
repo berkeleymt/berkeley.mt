@@ -20,7 +20,7 @@ To preserve fairness, **You may only register for one of these tournaments.**
 
 Follow the links below for event details and the registration portal.
 
-{% button_link(href="/events/bmt-2025") %} Event Details {% end %}
+{% button_link(href="/events/bmt-2025/") %} Event Details {% end %}
 {% button_link(href="https://contestdojo.com/") %} Register on ContestDojo
 {% end %}
 
@@ -28,6 +28,6 @@ Follow the links below for event details and the registration portal.
 
 Follow the links below for event details and the registration portal.
 
-{% button_link(href="/events/bmt-2025-online") %} Event Details {% end %}
+{% button_link(href="/events/bmt-2025-online/") %} Event Details {% end %}
 {% button_link(href="https://contestdojo.com/") %} Register on ContestDojo
 {% end %}

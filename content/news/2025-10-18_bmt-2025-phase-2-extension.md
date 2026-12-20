@@ -13,7 +13,7 @@ We apologize if anyone experienced any issues signing up during the original reg
 
 Please note that **shirts will no longer be available for pre-order**. However, shirts may still be purchased day-of for $10, subject to availability.
 
-{% button_link(href="/events/bmt-2025") %} Event Details {% end %}
+{% button_link(href="/events/bmt-2025/") %} Event Details {% end %}
 {% button_link(href="https://contestdojo.com/") %} Register on ContestDojo {% end %}
 
 If you have any questions, please reach out to us at <team@berkeley.mt>.

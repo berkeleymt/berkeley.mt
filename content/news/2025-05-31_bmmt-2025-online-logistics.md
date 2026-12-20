@@ -13,7 +13,7 @@ you understand the logistics of the event!
 
 <!-- more -->
 
-{% button_link(href="/events/bmmt-2025-online") %} Event Details {% end %}
+{% button_link(href="/events/bmmt-2025-online/") %} Event Details {% end %}
 
 ## Important Information
 

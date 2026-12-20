@@ -14,7 +14,7 @@ logistics of the event!
 
 <!-- more -->
 
-{% button_link(href="/events/bmt-2025-online") %} Event Details {% end %}
+{% button_link(href="/events/bmt-2025-online/") %} Event Details {% end %}
 
 ## Important Information
 

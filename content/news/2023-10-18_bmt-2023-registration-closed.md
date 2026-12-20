@@ -15,4 +15,4 @@ Registration for our satellite tournaments may still be open.
 
 Event details are below:
 
-{% button_link(href="/events/bmt-2023") %} Event Details {% end %}
+{% button_link(href="/events/bmt-2023/") %} Event Details {% end %}
