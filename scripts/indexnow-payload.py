@@ -5,19 +5,40 @@ import sys
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from email.utils import parsedate_to_datetime
 from http.client import HTTPException, HTTPSConnection
 from pathlib import Path
+from time import sleep, time
 from urllib.parse import unquote, urlsplit
 
 
-def fetch(host, path):
+def retry_delay(header, backoff):
+    if not header:
+        return backoff
     try:
-        with closing(HTTPSConnection(host, timeout=8)) as connection:
-            connection.request("GET", path)
-            with connection.getresponse() as response:
-                return response.status, response.read() if response.status == 200 else b""
-    except (OSError, HTTPException):
-        return None, b""
+        delay = int(header) if header.isdecimal() else parsedate_to_datetime(header).timestamp() - time()
+        return max(backoff, delay)
+    except (ValueError, OverflowError):
+        return backoff
+
+
+def fetch(host, path):
+    for attempt in range(3):
+        retry_after = None
+        try:
+            with closing(HTTPSConnection(host, timeout=8)) as connection:
+                connection.request("GET", path)
+                with connection.getresponse() as response:
+                    status = response.status
+                    if status in (200, 404):
+                        return status, response.read() if status == 200 else b""
+                    retry_after = response.getheader("Retry-After")
+        except (OSError, HTTPException):
+            status = None
+        delay = retry_delay(retry_after, 2 ** attempt)
+        if attempt == 2 or delay > 30:
+            return status, b""
+        sleep(delay)
 
 
 def sitemap_entries(xml):
@@ -59,17 +80,18 @@ def main(sitemap):
         if status == 404:
             return "changed", url
         if status != 200:
-            return "fetch failed", None
+            return "fetch failed", url
         lastmod_changed = url in live_entries and live_entries[url] != built_entries[url]
         if lastmod_changed or normalize(html.read_bytes()) != normalize(live):
             return "changed", url
         return "unchanged", None
 
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=2) as pool:
         comparisons = list(pool.map(compare, built_entries))
     urls = sorted(url for _, url in comparisons if url is not None)
-    skipped = sum(result == "fetch failed" for result, _ in comparisons)
-    print(f"Selected {len(urls)} changed URLs for IndexNow; {skipped} HTML fetches failed", file=sys.stderr)
+    failed = sum(result == "fetch failed" for result, _ in comparisons)
+    print(f"Selected {len(urls)} URLs for IndexNow; {failed} included after HTML fetch failure",
+          file=sys.stderr)
     if urls:
         key = os.environ["INDEXNOW_KEY"]
         payload = {"host": host, "key": key, "keyLocation": f"https://{host}/{key}.txt",
