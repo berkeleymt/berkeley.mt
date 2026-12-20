@@ -3,7 +3,6 @@ title = "Berkeley Math Tournament"
 description = "The Berkeley Math Tournament (BMT) is the largest in-person math tournament in the world, with 2,000 students on one campus at UC Berkeley. Over 8,000 students a year compete in BMT and BmMT, at UC Berkeley, online and in China."
 
 [extra]
-html_title = "Berkeley Math Tournament (BMT): The Largest In-Person Math Tournament in the World"
 
 [[extra.sponsor_tiers]]
 title = "Platinum Sponsors"
