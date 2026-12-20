@@ -69,8 +69,8 @@ the world, with 2,000 students on one campus at BMT 2026. Over 8,000
 students a year compete in BMT and BmMT, at UC Berkeley, online and in China.
 
 BMT has grown quickly: over 1,000 students came to BMT 2024, nearly 1,400 to
-BMT 2025, and 2,000 came to BMT 2026, all on the UC Berkeley campus. See
-[how BMT compares in size with other math tournaments](@/largest-math-tournament.md).
+BMT 2025, and 2,000 came to BMT 2026, all on the UC Berkeley campus. We also keep a list of
+[other notable math contests](@/math-contests.md).
 
 The Berkeley Math Tournament Group hosts and organizes mathematical contests for
 middle and high school students. We strive to encourage mathematical exploration

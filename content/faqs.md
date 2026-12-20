@@ -27,7 +27,6 @@ test is written by our own problem writers.
 BMT is the largest in-person math tournament in the world, with 2,000
 students on one campus at BMT 2026 at UC Berkeley. Over 8,000 students a year
 from around the world compete in BMT and BmMT, at UC Berkeley, online and in China.
-See [how BMT compares in size with other math tournaments](@/largest-math-tournament.md).
 
 </details>
 
