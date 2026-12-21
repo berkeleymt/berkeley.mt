@@ -1,19 +1,19 @@
 {% extends "page.html" %}
 
-{% macro archive_table(label, tests, columns, centered=false) %}
-<table class="prose table-fixed w-full">
+{% macro archive_table(label, tests, columns) %}
+<table class="prose !w-auto self-start">
     <thead>
-        <th class="w-1/2">{{ label }}</th>
+        <th class="w-72 text-left">{{ label }}</th>
         {% for column in columns %}
-        <th>{{ column.label }}</th>
+        <th class="sm:pr-8 text-left">{{ column.label }}</th>
         {% endfor %}
     </thead>
     <tbody>
         {% for test in tests %}
         <tr>
-            <td{% if centered %} class="text-center"{% endif %}>{{ test.title }}</td>
+            <td>{{ test.title }}</td>
             {% for column in columns %}
-            <td class="text-center">
+            <td class="sm:pr-8">
                 {% set href = test | get(key=column.key, default="") %}
                 {% if href %}
                 <a href="{{ href }}">{{ href | split(pat=".") | last | upper }}</a>
@@ -33,7 +33,6 @@
   label=group.label | default(value="Round/Test"),
   tests=group.tests,
   columns=page.extra.archive.columns,
-  centered=page.extra.archive.centered | default(value=false),
 ) }}
 {% endfor %}
 {% else %}
@@ -41,7 +40,6 @@
   label="Round/Test",
   tests=page.extra.archive.tests,
   columns=page.extra.archive.columns,
-  centered=page.extra.archive.centered | default(value=false),
 ) }}
 {% endif %}
 {% endblock %}

@@ -3,7 +3,6 @@ title = "BmMT Algebra Worksheets"
 date = 2026-11-01
 
 [extra.archive]
-centered = true
 
 [[extra.archive.columns]]
 label = "Problems"
