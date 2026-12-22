@@ -115,7 +115,7 @@ async function checkout(req, env, origin) {
 
   const f = new URLSearchParams({
     "mode": "payment",
-    "success_url": `${origin}/store/?paid=1`,
+    "success_url": `${origin}/store/?paid=${delivery}`,
     "cancel_url": `${origin}/store/?canceled=${id}`,
     "expires_at": t + HOLD_SECONDS,
     "client_reference_id": id,

@@ -71,6 +71,7 @@ test("checkout holds stock and opens Stripe", async () => {
   assert.equal(qty("bmt-2024-sky", "S"), 3);
   assert.equal(pool("S"), 74 - 3);
   assert.equal(sessions.cs_0.form.get("line_items[0][quantity]"), "3");
+  assert.match(sessions.cs_0.form.get("success_url"), /\/store\/\?paid=ship$/);
   assert.ok(Number(sessions.cs_0.form.get("expires_at")) >= Date.now() / 1000 + 1800);
 });
 
