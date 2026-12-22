@@ -62,7 +62,7 @@ const adminPost = (path, fields, origin = "https://w.dev") => worker.fetch(new R
   method: "POST", headers: { ...auth, origin }, body: new URLSearchParams(fields),
 }), env);
 const pay = id => Object.assign(sessions[id], { status: "complete", payment_status: "paid", amount_total: 1400,
-  customer_details: { name: "Ann", email: "ann@x.com" }, collected_information: { shipping_details: { name: "Ann", address: { line1: "1 Main", city: "Berkeley", state: "CA", postal_code: "94704" } } } });
+  customer_details: { name: "Ann", email: "ann@x.com" }, collected_information: { shipping_details: { name: "Ann", address: { line1: "1 Main", city: "Berkeley", state: "CA", postal_code: "94704", country: "US" } } } });
 
 test("checkout holds stock and opens Stripe", async () => {
   const r = await buy([{ id: "bmt-2024-sky", size: "S", qty: 2 }, { id: "bmt-2024-sky", size: "S", qty: 1 }]);
@@ -72,6 +72,7 @@ test("checkout holds stock and opens Stripe", async () => {
   assert.equal(pool("S"), 74 - 3);
   assert.equal(sessions.cs_0.form.get("line_items[0][quantity]"), "3");
   assert.match(sessions.cs_0.form.get("success_url"), /\/store\/\?paid=ship$/);
+  assert.deepEqual([0, 1, 2].map(i => sessions.cs_0.form.get(`shipping_address_collection[allowed_countries][${i}]`)), ["US", "PR", "GU"]);
   assert.ok(Number(sessions.cs_0.form.get("expires_at")) >= Date.now() / 1000 + 1800);
 });
 
@@ -151,6 +152,16 @@ test("paid order: one alert, manifest, packing with mystery picks", async () => 
   await adminPost("/admin/unpack", { id });
   assert.equal(qty("bmmt-2026-aquatic", "S"), 10);
   assert.equal(env.DB.raw.prepare("SELECT packed FROM orders").get().packed, 0);
+});
+
+test("territory orders keep the country on the address", async () => {
+  await buy([{ id: "bmt-2024-sky", size: "S", qty: 1 }]);
+  pay("cs_0");
+  sessions.cs_0.collected_information.shipping_details.address = { line1: "1 Calle Sol", city: "San Juan", state: "", postal_code: "00901", country: "PR" };
+  await worker.scheduled({}, env);
+  assert.match(emails[0].text, /SHIP TO: Ann, 1 Calle Sol, San Juan, 00901, PR </);
+  const csv = await (await worker.fetch(new Request("https://w.dev/admin/manifest.csv", { headers: auth }), env)).text();
+  assert.match(csv, /"1 Calle Sol, San Juan, 00901, PR"/);
 });
 
 test("recount sets shelf count net of open orders", async () => {
