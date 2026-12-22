@@ -129,19 +129,20 @@ test("Stripe failure returns stock", async () => {
 
 const sunday = iso => worker.scheduled({ cron: "0 15,16 * * SUN", scheduledTime: Date.parse(iso) }, env);
 
-test("paid order: Sunday Discord post, manifest, packing with mystery picks", async () => {
+test("paid order: one Discord post per order, Sunday Discord post, manifest, packing with mystery picks", async () => {
   await buy([{ id: "mystery", size: "S", qty: 1 }, { id: "bmt-2024-sky", size: "S", qty: 1 }]);
   pay("cs_0");
   await worker.scheduled({}, env);
   await worker.scheduled({}, env);
   assert.deepEqual(status(), ["paid"]);
-  assert.equal(posts.length, 0);
-  await sunday("2030-01-06T15:00:00Z"); // 7am PST
-  assert.equal(posts.length, 0);
-  await sunday("2030-01-06T16:00:00Z"); // 8am PST
   assert.equal(posts.length, 1);
-  assert.match(posts[0].content, /^1 store order to ship \(0 new this week\): <https:\/\/.*\/admin>$/);
-  assert.doesNotMatch(posts[0].content, /Ann|Main/);
+  assert.equal(posts[0].content, "New store order: 1x Mystery Shirt (S) (any design), 1x BMT 2024 Sky Shirt (S) (shipping): <https://bmt-store-checkout.andrew-js-ku.workers.dev/admin>");
+  await sunday("2030-01-06T15:00:00Z"); // 7am PST
+  assert.equal(posts.length, 1);
+  await sunday("2030-01-06T16:00:00Z"); // 8am PST
+  assert.equal(posts.length, 2);
+  assert.match(posts[1].content, /^1 store order to ship \(0 new this week\): <https:\/\/.*\/admin>$/);
+  assert.ok(posts.every(p => !/Ann|Main|ann@/.test(p.content)));
 
   const csv = await (await worker.fetch(new Request("https://w.dev/admin/manifest.csv", { headers: auth }), env)).text();
   assert.match(csv, /"Ann","ann@x.com","","ship","1 Main, Berkeley, CA 94704","1x Mystery Shirt \(S\) \(any design\); 1x BMT 2024 Sky Shirt \(S\)","\+1 freebie/);
@@ -167,12 +168,13 @@ test("Sunday Discord post: 8am in daylight time, new orders flagged, nothing sen
   const hour = t => Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23" }).format(t));
   let t = Math.ceil(Date.now() / 3600e3) * 3600e3;
   while (hour(t) !== 8) t += 3600e3;
-  await worker.scheduled({ cron: "0 15,16 * * SUN", scheduledTime: t }, env);
   assert.equal(posts.length, 1);
-  assert.match(posts[0].content, /^1 store order to ship \(1 new this week\)/);
+  await worker.scheduled({ cron: "0 15,16 * * SUN", scheduledTime: t }, env);
+  assert.equal(posts.length, 2);
+  assert.match(posts[1].content, /^1 store order to ship \(1 new this week\)/);
   await adminPost("/admin/pack", { id: env.DB.raw.prepare("SELECT id FROM orders").get().id });
   await worker.scheduled({ cron: "0 15,16 * * SUN", scheduledTime: t }, env);
-  assert.equal(posts.length, 1);
+  assert.equal(posts.length, 2);
 });
 
 test("territory orders keep the country on the address", async () => {

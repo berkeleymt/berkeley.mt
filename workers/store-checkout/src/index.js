@@ -1,6 +1,6 @@
 // Checkout, stock holds and the stock/orders admin page for the berkeley.mt store.
 // Prices live here so the browser can't change them. Stock lives in D1 (schema.sql).
-// Secrets: STRIPE_API_KEY, ADMIN_PASSWORD. Optional weekly Discord post: DISCORD_WEBHOOK_URL.
+// Secrets: STRIPE_API_KEY, ADMIN_PASSWORD. Optional Discord posts (each new order, plus a Sunday digest): DISCORD_WEBHOOK_URL.
 
 const SIZES = ["S", "M", "L", "XL", "2XL"];
 const shirt = (name, sizes = SIZES) => ({ name, price: 1500, sizes });
@@ -193,8 +193,10 @@ async function reconcile(env) {
       const d = s.customer_details || {};
       const ship = s.collected_information?.shipping_details || s.shipping_details;
       const customer = { name: ship?.name || d.name, email: d.email, phone: d.phone, address: ship?.address || null };
-      await db.prepare("UPDATE orders SET status = 'paid', paid_at = ?, total = ?, customer = ? WHERE id = ? AND status = 'held'")
+      const res = await db.prepare("UPDATE orders SET status = 'paid', paid_at = ?, total = ?, customer = ? WHERE id = ? AND status = 'held'")
         .bind(now(), s.amount_total, JSON.stringify(customer), o.id).run();
+      if (res.meta.changes) await discord(env, `New store order: ${itemLines(JSON.parse(o.items)).join(", ")} (${o.delivery === "pickup" ? "pickup" : "shipping"}): ${ADMIN_LINK}`)
+        .catch(e => console.log("discord failed", e.message));
     }
   }
 }
@@ -205,19 +207,26 @@ const itemLines = items => items.map(i => `${i.qty}x ${label(i.id, i.size)}${i.i
 const DIGEST_CRON = "0 15,16 * * SUN"; // 8am Pacific on Sundays, in PST or PDT
 const pacificHour = t => Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23" }).format(t));
 
+const ADMIN_LINK = "<https://bmt-store-checkout.andrew-js-ku.workers.dev/admin>";
+
+// Posts to the BMT Store Orders thread. Never include buyer names or addresses.
+async function discord(env, content) {
+  if (!env.DISCORD_WEBHOOK_URL) return;
+  const r = await fetch(env.DISCORD_WEBHOOK_URL, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ content, allowed_mentions: { parse: [] } }),
+  });
+  if (!r.ok) throw new Error(`discord ${r.status}`);
+}
+
 // Sunday Discord post saying how many paid orders still need packing; skipped when there are none.
 async function digest(env, t) {
-  if (!env.DISCORD_WEBHOOK_URL) return;
   const { results } = await env.DB.prepare("SELECT paid_at FROM orders WHERE status = 'paid' AND packed = 0").all();
   const n = results.length;
   if (!n) return;
   const fresh = results.filter(o => o.paid_at > Math.floor(t / 1000) - 7 * 86400).length;
-  const r = await fetch(env.DISCORD_WEBHOOK_URL, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ content: `${n} store order${n > 1 ? "s" : ""} to ship (${fresh} new this week): <https://bmt-store-checkout.andrew-js-ku.workers.dev/admin>`, allowed_mentions: { parse: [] } }),
-  });
-  if (!r.ok) throw new Error(`discord ${r.status}`);
+  await discord(env, `${n} store order${n > 1 ? "s" : ""} to ship (${fresh} new this week): ${ADMIN_LINK}`);
 }
 
 // ---------- admin ----------
