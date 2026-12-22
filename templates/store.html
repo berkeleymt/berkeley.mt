@@ -9,6 +9,8 @@
   <div id="paid" class="hidden bg-teal-50 border border-teal-200 p-4 rounded-xl flex flex-col gap-1">
     <p class="uppercase text-xs text-gray-500 flex gap-2 items-center"><i class="bi bi-check-circle-fill"></i> Order placed</p>
     <p class="font-medium">Thanks! You'll get a receipt by email.</p>
+    <p data-paid="ship" class="text-sm text-gray-600">Orders usually ship on Mondays.</p>
+    <p data-paid="pickup" class="text-sm text-gray-600">We'll reach out by email with pickup instructions.</p>
   </div>
 </div>
 
@@ -254,8 +256,10 @@ async function checkout(btn) {
     btn.disabled = false; btn.textContent = "Checkout";
   }
 }
-if (new URLSearchParams(location.search).has("paid")) {
+const paid = new URLSearchParams(location.search).get("paid");
+if (paid) {
   document.getElementById("paid").classList.remove("hidden");
+  document.querySelectorAll("[data-paid]").forEach(p => p.hidden = ["ship", "pickup"].includes(paid) && p.dataset.paid !== paid);
   localStorage.removeItem("bmt-cart");
   history.replaceState(null, "", location.pathname);
 }
