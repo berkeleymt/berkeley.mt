@@ -1,6 +1,6 @@
 // Checkout, stock holds and the stock/orders admin page for the berkeley.mt store.
 // Prices live here so the browser can't change them. Stock lives in D1 (schema.sql).
-// Secrets: STRIPE_API_KEY, ADMIN_PASSWORD. Optional order emails: RESEND_API_KEY, ALERT_TO, ALERT_FROM.
+// Secrets: STRIPE_API_KEY, ADMIN_PASSWORD. Optional Discord posts (each new order, plus a Sunday digest): DISCORD_WEBHOOK_URL.
 
 const SIZES = ["S", "M", "L", "XL", "2XL"];
 const shirt = (name, sizes = SIZES) => ({ name, price: 1500, sizes });
@@ -195,7 +195,8 @@ async function reconcile(env) {
       const customer = { name: ship?.name || d.name, email: d.email, phone: d.phone, address: ship?.address || null };
       const res = await db.prepare("UPDATE orders SET status = 'paid', paid_at = ?, total = ?, customer = ? WHERE id = ? AND status = 'held'")
         .bind(now(), s.amount_total, JSON.stringify(customer), o.id).run();
-      if (res.meta.changes) await alert(env, { ...o, customer, total: s.amount_total }).catch(e => console.log("alert failed", e.message));
+      if (res.meta.changes) await discord(env, `New store order: ${itemLines(JSON.parse(o.items)).join(", ")} (${o.delivery === "pickup" ? "pickup" : "shipping"}): ${ADMIN_LINK}`)
+        .catch(e => console.log("discord failed", e.message));
     }
   }
 }
@@ -203,21 +204,29 @@ async function reconcile(env) {
 const fmtAddr = a => a ? [a.line1, a.line2, `${a.city}, ${[a.state, a.postal_code].filter(Boolean).join(" ")}`, a.country !== "US" && a.country].filter(Boolean).join(", ") : "";
 const itemLines = items => items.map(i => `${i.qty}x ${label(i.id, i.size)}${i.id === "mystery" ? " (any design)" : ""}`);
 
-async function alert(env, o) {
-  if (!env.RESEND_API_KEY || !env.ALERT_TO) return;
-  const c = o.customer, items = JSON.parse(o.items);
-  const text = [
-    `New store order ${o.id.slice(0, 8)}: $${(o.total / 100).toFixed(2)}`,
-    "", ...itemLines(items), FREEBIE, "",
-    o.delivery === "pickup" ? `PICKUP: ${c.name} <${c.email}> ${c.phone || ""}` : `SHIP TO: ${c.name}, ${fmtAddr(c.address)} <${c.email}>`,
-    "", "Stock page: https://bmt-store-checkout.andrew-js-ku.workers.dev/admin",
-  ].join("\n");
-  const r = await fetch("https://api.resend.com/emails", {
+const DIGEST_CRON = "0 15,16 * * SUN"; // 8am Pacific on Sundays, in PST or PDT
+const pacificHour = t => Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23" }).format(t));
+
+const ADMIN_LINK = "<https://bmt-store-checkout.andrew-js-ku.workers.dev/admin>";
+
+// Posts to the BMT Store Orders thread. Never include buyer names or addresses.
+async function discord(env, content) {
+  if (!env.DISCORD_WEBHOOK_URL) return;
+  const r = await fetch(env.DISCORD_WEBHOOK_URL, {
     method: "POST",
-    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
-    body: JSON.stringify({ from: env.ALERT_FROM || "BMT Store <store@berkeley.mt>", to: env.ALERT_TO.split(","), subject: `Store order: ${itemLines(items).join(", ").slice(0, 80)}`, text }),
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ content, allowed_mentions: { parse: [] } }),
   });
-  if (!r.ok) throw new Error(`resend ${r.status}`);
+  if (!r.ok) throw new Error(`discord ${r.status}`);
+}
+
+// Sunday Discord post saying how many paid orders still need packing; skipped when there are none.
+async function digest(env, t) {
+  const { results } = await env.DB.prepare("SELECT paid_at FROM orders WHERE status = 'paid' AND packed = 0").all();
+  const n = results.length;
+  if (!n) return;
+  const fresh = results.filter(o => o.paid_at > Math.floor(t / 1000) - 7 * 86400).length;
+  await discord(env, `${n} store order${n > 1 ? "s" : ""} to ship (${fresh} new this week): ${ADMIN_LINK}`);
 }
 
 // ---------- admin ----------
@@ -380,7 +389,8 @@ export default {
     if (!allowedOrigin(origin)) return json({ error: "Origin not allowed" }, 403, origin);
     return url.pathname === "/cancel" ? cancel(req, env, origin) : checkout(req, env, origin);
   },
-  async scheduled(_event, env) {
+  async scheduled(event, env) {
     await reconcile(env);
+    if (event.cron === DIGEST_CRON && pacificHour(event.scheduledTime) === 8) await digest(env, event.scheduledTime);
   },
 };

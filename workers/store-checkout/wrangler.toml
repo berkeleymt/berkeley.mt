@@ -10,5 +10,6 @@ database_name = "bmt-store"
 database_id = "0bc7acf3-096e-4a89-b11e-e390c5e236f5"
 
 # Finalize paid checkouts and return stock from expired ones.
+# The Sunday pair also posts the weekly order count to Discord at 8am Pacific (only one of them is 8am, depending on DST).
 [triggers]
-crons = ["*/2 * * * *"]
+crons = ["*/2 * * * *", "0 15,16 * * SUN"]
