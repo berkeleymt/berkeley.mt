@@ -69,7 +69,7 @@ test("checkout holds stock and opens Stripe", async () => {
   assert.equal(r.status, 200);
   assert.match((await r.json()).url, /checkout\.stripe\.com/);
   assert.equal(qty("bmt-2024-sky", "S"), 3);
-  assert.equal(pool("S"), 37 - 3);
+  assert.equal(pool("S"), 74 - 3);
   assert.equal(sessions.cs_0.form.get("line_items[0][quantity]"), "3");
   assert.ok(Number(sessions.cs_0.form.get("expires_at")) >= Date.now() / 1000 + 1800);
 });
@@ -85,8 +85,8 @@ test("two buyers racing for the last units: only one gets them", async () => {
 });
 
 test("mystery shirts sell from every design's stock in that size", async () => {
-  assert.equal(pool("2XL"), 11); // aquatic 4 + sky 5 + dark blue 1 + teal 1
-  assert.equal((await buy([{ id: "mystery", size: "2XL", qty: 9 }])).status, 200);
+  assert.equal(pool("2XL"), 13); // aquatic 4 + sky 5 + dark blue 1 + teal 1 + daisy 2
+  assert.equal((await buy([{ id: "mystery", size: "2XL", qty: 11 }])).status, 200);
   assert.equal(qty("bmt-2024-sky", "2XL"), 5); // design not chosen until packing
   const r = await buy([{ id: "bmt-2024-sky", size: "2XL", qty: 3 }]);
   assert.equal(r.status, 409);
@@ -105,7 +105,7 @@ test("expired checkout returns stock once", async () => {
   assert.deepEqual(status(), ["released"]);
   assert.equal(qty("bmt-2022-sky", "L"), 4);
   assert.equal(qty("tote-bmmt-2026", "One size"), 62);
-  assert.equal(pool("L"), 46);
+  assert.equal(pool("L"), 65);
 });
 
 test("failed async payment returns stock; pending one keeps it", async () => {
@@ -146,7 +146,7 @@ test("paid order: one alert, manifest, packing with mystery picks", async () => 
   r = await adminPost("/admin/pack", { id, pick: "bmmt-2026-aquatic" });
   assert.match(decodeURIComponent(r.headers.get("location")), /marked packed/);
   assert.equal(qty("bmmt-2026-aquatic", "S"), 9);
-  assert.equal(pool("S"), 37 - 2);
+  assert.equal(pool("S"), 74 - 2);
   await adminPost("/admin/unpack", { id });
   assert.equal(qty("bmmt-2026-aquatic", "S"), 10);
   assert.equal(env.DB.raw.prepare("SELECT packed FROM orders").get().packed, 0);
@@ -157,7 +157,7 @@ test("recount sets shelf count net of open orders", async () => {
   const r = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "3", was: "4", qty: "2" });
   assert.match(decodeURIComponent(r.headers.get("location")), /Saved/);
   assert.equal(qty("bmt-2022-sky", "L"), 1);
-  assert.equal(pool("L"), 46 - 2 - 1);
+  assert.equal(pool("L"), 65 - 2 - 1);
   const bad = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "1", was: "3", qty: "1" });
   assert.match(decodeURIComponent(bad.headers.get("location")), /less than/);
   assert.equal(qty("bmt-2022-sky", "L"), 1);
@@ -169,14 +169,14 @@ test("recount from a stale page is rejected instead of undoing a checkout or rep
   let r = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "4", was: "4", qty: "4" });
   assert.match(decodeURIComponent(r.headers.get("location")), /Reload/);
   assert.equal(qty("bmt-2022-sky", "L"), 2);
-  assert.equal(pool("L"), 44);
+  assert.equal(pool("L"), 63);
   r = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "4" });
   assert.match(decodeURIComponent(r.headers.get("location")), /Reload/);
   // Two tabs both showing 4 shelf / 2 sellable, both counting 3: only the first save applies.
   for (const _ of [1, 2]) r = await adminPost("/admin/stock", { product: "bmt-2022-sky", size: "L", shelf: "3", was: "4", qty: "2" });
   assert.match(decodeURIComponent(r.headers.get("location")), /Reload/);
   assert.equal(qty("bmt-2022-sky", "L"), 1);
-  assert.equal(pool("L"), 43);
+  assert.equal(pool("L"), 62);
 });
 
 test("stock page form carries the shelf and sellable counts it showed", async () => {
@@ -192,7 +192,7 @@ test("Stripe back link releases the shopper's hold", async () => {
   const r = await worker.fetch(new Request("https://w.dev/cancel", { method: "POST", headers: { origin: ORIGIN }, body: JSON.stringify({ id }) }), env);
   assert.equal((await r.json()).stock["bmt-2022-sky"].L, 4);
   assert.deepEqual(status(), ["released"]);
-  assert.equal(pool("L"), 46);
+  assert.equal(pool("L"), 65);
 });
 
 test("cancel leaves a paid order alone", async () => {
@@ -237,19 +237,27 @@ test("rejects bad carts and other sites", async () => {
   assert.equal((await buy([])).status, 400);
   assert.equal((await buy([{ id: "bmt-2024-sky", size: "S", qty: 1 }], "ship", "https://evil.com")).status, 403);
   const s = await worker.fetch(new Request("https://w.dev/stock", { headers: { origin: ORIGIN } }), env);
-  assert.equal((await s.json()).pool.S, 37);
+  assert.equal((await s.json()).pool.S, 74);
 });
 
 test("hidden BMT 2026 items: counted on the stock page, not sold, listed or in the mystery pool", async () => {
   const pub = await (await worker.fetch(new Request("https://w.dev/stock"), env)).json();
-  assert.equal(pub.stock["bmt-2026-daisy"], undefined);
+  assert.equal(pub.stock["bmt-2026-berry"], undefined);
   assert.equal(pub.stock["tote-bmt-2026"], undefined);
-  assert.equal(pool("M"), 43);
-  assert.equal((await buy([{ id: "bmt-2026-daisy", size: "M", qty: 1 }])).status, 400);
+  assert.equal(pool("M"), 118);
+  assert.equal((await buy([{ id: "bmt-2026-berry", size: "M", qty: 1 }])).status, 400);
   const html = await (await worker.fetch(new Request("https://w.dev/admin", { headers: auth }), env)).text();
   assert.match(html, /BMT 2026 Tote Bag <small>\(hidden from the store\)/);
-  const r = await adminPost("/admin/stock", { product: "bmt-2026-daisy", size: "L", shelf: "18", was: "19", qty: "19" });
+  const r = await adminPost("/admin/stock", { product: "bmt-2026-berry", size: "M", shelf: "10", was: "11", qty: "11" });
   assert.match(decodeURIComponent(r.headers.get("location")), /Saved/);
-  assert.equal(qty("bmt-2026-daisy", "L"), 18);
-  assert.equal(pool("L"), 46);
+  assert.equal(qty("bmt-2026-berry", "M"), 10);
+  assert.equal(pool("M"), 118);
+});
+
+test("BMT 2026 Daisy sells and feeds the mystery pool", async () => {
+  const pub = await (await worker.fetch(new Request("https://w.dev/stock"), env)).json();
+  assert.equal(pub.stock["bmt-2026-daisy"].M, 75);
+  assert.equal((await buy([{ id: "bmt-2026-daisy", size: "M", qty: 2 }])).status, 200);
+  assert.equal(qty("bmt-2026-daisy", "M"), 73);
+  assert.equal(pool("M"), 116);
 });
