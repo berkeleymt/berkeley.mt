@@ -200,7 +200,7 @@ async function reconcile(env) {
   }
 }
 
-const fmtAddr = a => a ? [a.line1, a.line2, `${a.city}, ${a.state} ${a.postal_code}`].filter(Boolean).join(", ") : "";
+const fmtAddr = a => a ? [a.line1, a.line2, `${a.city}, ${[a.state, a.postal_code].filter(Boolean).join(" ")}`, a.country !== "US" && a.country].filter(Boolean).join(", ") : "";
 const itemLines = items => items.map(i => `${i.qty}x ${label(i.id, i.size)}${i.id === "mystery" ? " (any design)" : ""}`);
 
 async function alert(env, o) {
