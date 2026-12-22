@@ -1,6 +1,6 @@
 // Checkout, stock holds and the stock/orders admin page for the berkeley.mt store.
 // Prices live here so the browser can't change them. Stock lives in D1 (schema.sql).
-// Secrets: STRIPE_API_KEY, ADMIN_PASSWORD. Optional order emails: RESEND_API_KEY, ALERT_TO, ALERT_FROM.
+// Secrets: STRIPE_API_KEY, ADMIN_PASSWORD. Optional weekly order email: RESEND_API_KEY, ALERT_TO, ALERT_FROM.
 
 const SIZES = ["S", "M", "L", "XL", "2XL"];
 const shirt = (name, sizes = SIZES) => ({ name, price: 1500, sizes });
@@ -193,9 +193,8 @@ async function reconcile(env) {
       const d = s.customer_details || {};
       const ship = s.collected_information?.shipping_details || s.shipping_details;
       const customer = { name: ship?.name || d.name, email: d.email, phone: d.phone, address: ship?.address || null };
-      const res = await db.prepare("UPDATE orders SET status = 'paid', paid_at = ?, total = ?, customer = ? WHERE id = ? AND status = 'held'")
+      await db.prepare("UPDATE orders SET status = 'paid', paid_at = ?, total = ?, customer = ? WHERE id = ? AND status = 'held'")
         .bind(now(), s.amount_total, JSON.stringify(customer), o.id).run();
-      if (res.meta.changes) await alert(env, { ...o, customer, total: s.amount_total }).catch(e => console.log("alert failed", e.message));
     }
   }
 }
@@ -203,19 +202,31 @@ async function reconcile(env) {
 const fmtAddr = a => a ? [a.line1, a.line2, `${a.city}, ${a.state} ${a.postal_code}`].filter(Boolean).join(", ") : "";
 const itemLines = items => items.map(i => `${i.qty}x ${label(i.id, i.size)}${i.id === "mystery" ? " (any design)" : ""}`);
 
-async function alert(env, o) {
+const DIGEST_CRON = "0 15,16 * * SUN"; // 8am Pacific on Sundays, in PST or PDT
+const pacificHour = t => Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23" }).format(t));
+
+// Sunday email listing every paid order not yet packed; nothing is sent when there are none.
+async function digest(env, t) {
   if (!env.RESEND_API_KEY || !env.ALERT_TO) return;
-  const c = o.customer, items = JSON.parse(o.items);
-  const text = [
-    `New store order ${o.id.slice(0, 8)}: $${(o.total / 100).toFixed(2)}`,
-    "", ...itemLines(items), FREEBIE, "",
-    o.delivery === "pickup" ? `PICKUP: ${c.name} <${c.email}> ${c.phone || ""}` : `SHIP TO: ${c.name}, ${fmtAddr(c.address)} <${c.email}>`,
-    "", "Stock page: https://bmt-store-checkout.andrew-js-ku.workers.dev/admin",
-  ].join("\n");
+  const { results } = await env.DB.prepare("SELECT * FROM orders WHERE status = 'paid' AND packed = 0 ORDER BY paid_at").all();
+  if (!results.length) return;
+  const weekAgo = Math.floor(t / 1000) - 7 * 86400;
+  const fresh = results.filter(o => o.paid_at > weekAgo).length;
+  const blocks = results.map(o => {
+    const c = JSON.parse(o.customer || "{}");
+    return [
+      `Order ${o.id.slice(0, 8)}${o.paid_at > weekAgo ? " (new)" : ""}, paid ${new Date(o.paid_at * 1000).toISOString().slice(0, 10)}: $${(o.total / 100).toFixed(2)}`,
+      ...itemLines(JSON.parse(o.items)), FREEBIE,
+      o.delivery === "pickup" ? `PICKUP: ${c.name} <${c.email}> ${c.phone || ""}` : `SHIP TO: ${c.name}, ${fmtAddr(c.address)} <${c.email}>`,
+    ].join("\n");
+  });
+  const n = results.length;
+  const text = [`${n} store order${n > 1 ? "s" : ""} to pack, ${fresh} new this week.`, "", blocks.join("\n\n"), "",
+    "Stock page and packing manifest: https://bmt-store-checkout.andrew-js-ku.workers.dev/admin"].join("\n");
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
-    body: JSON.stringify({ from: env.ALERT_FROM || "BMT Store <store@berkeley.mt>", to: env.ALERT_TO.split(","), subject: `Store order: ${itemLines(items).join(", ").slice(0, 80)}`, text }),
+    body: JSON.stringify({ from: env.ALERT_FROM || "BMT Store <store@berkeley.mt>", to: env.ALERT_TO.split(","), subject: `BMT store: ${n} order${n > 1 ? "s" : ""} to pack`, text }),
   });
   if (!r.ok) throw new Error(`resend ${r.status}`);
 }
@@ -380,7 +391,8 @@ export default {
     if (!allowedOrigin(origin)) return json({ error: "Origin not allowed" }, 403, origin);
     return url.pathname === "/cancel" ? cancel(req, env, origin) : checkout(req, env, origin);
   },
-  async scheduled(_event, env) {
+  async scheduled(event, env) {
     await reconcile(env);
+    if (event.cron === DIGEST_CRON && pacificHour(event.scheduledTime) === 8) await digest(env, event.scheduledTime);
   },
 };
