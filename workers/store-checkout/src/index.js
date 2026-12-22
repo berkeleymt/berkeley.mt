@@ -130,7 +130,7 @@ async function checkout(req, env, origin) {
   });
   f.set("metadata[items]", items.map(i => `${i.qty}x ${i.id}${CATALOG[i.id].sizes.length > 1 ? " " + i.size : ""}`).join(", ").slice(0, 500));
   if (delivery === "ship") {
-    f.set("shipping_address_collection[allowed_countries][0]", "US");
+    ["US", "PR", "GU"].forEach((c, i) => f.set(`shipping_address_collection[allowed_countries][${i}]`, c));
     f.set("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
     f.set("shipping_options[0][shipping_rate_data][display_name]", "US shipping (flat)");
     f.set("shipping_options[0][shipping_rate_data][fixed_amount][amount]", SHIPPING);
@@ -199,7 +199,7 @@ async function reconcile(env) {
   }
 }
 
-const fmtAddr = a => a ? [a.line1, a.line2, `${a.city}, ${a.state} ${a.postal_code}`].filter(Boolean).join(", ") : "";
+const fmtAddr = a => a ? [a.line1, a.line2, `${a.city}, ${[a.state, a.postal_code].filter(Boolean).join(" ")}`, a.country !== "US" && a.country].filter(Boolean).join(", ") : "";
 const itemLines = items => items.map(i => `${i.qty}x ${label(i.id, i.size)}${i.id === "mystery" ? " (any design)" : ""}`);
 
 const DIGEST_CRON = "0 15,16 * * SUN"; // 8am Pacific on Sundays, in PST or PDT
