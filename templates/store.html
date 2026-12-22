@@ -76,6 +76,7 @@ const shirt = (id, name, event, date, stock) => ({ id, name, event, date, price:
 const sizes = ([s, m, l, xl, xxl]) => ({ S: s, M: m, L: l, XL: xl, "2XL": xxl });
 // Fallback counts (12/3 warehouse count, Sky split 12/4); live counts load from the checkout server.
 const products = [
+  shirt("bmt-2026-daisy", "BMT 2026 Daisy Shirt", "BMT", "2026-11", sizes([37, 75, 19, 7, 2])),
   shirt("bmmt-2026-aquatic", "BmMT 2026 Aquatic Shirt", "BmMT", "2026-04", sizes([10, 27, 30, 2, 4])),
   shirt("bmmt-2025-violet", "BmMT 2025 Violet Shirt", "BmMT", "2025-04", sizes([8, 0, 0, 0, 0])),
   shirt("bmmt-2025-blackberry", "BmMT 2025 Blackberry Shirt", "BmMT", "2025-04", sizes([7, 0, 1, 5, 0])),
