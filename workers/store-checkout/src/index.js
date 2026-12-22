@@ -1,6 +1,6 @@
 // Checkout, stock holds and the stock/orders admin page for the berkeley.mt store.
 // Prices live here so the browser can't change them. Stock lives in D1 (schema.sql).
-// Secrets: STRIPE_API_KEY, ADMIN_PASSWORD. Optional weekly order email: RESEND_API_KEY, ALERT_TO, ALERT_FROM.
+// Secrets: STRIPE_API_KEY, ADMIN_PASSWORD. Optional weekly Discord post: DISCORD_WEBHOOK_URL.
 
 const SIZES = ["S", "M", "L", "XL", "2XL"];
 const shirt = (name, sizes = SIZES) => ({ name, price: 1500, sizes });
@@ -205,30 +205,19 @@ const itemLines = items => items.map(i => `${i.qty}x ${label(i.id, i.size)}${i.i
 const DIGEST_CRON = "0 15,16 * * SUN"; // 8am Pacific on Sundays, in PST or PDT
 const pacificHour = t => Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23" }).format(t));
 
-// Sunday email listing every paid order not yet packed; nothing is sent when there are none.
+// Sunday Discord post saying how many paid orders still need packing; skipped when there are none.
 async function digest(env, t) {
-  if (!env.RESEND_API_KEY || !env.ALERT_TO) return;
-  const { results } = await env.DB.prepare("SELECT * FROM orders WHERE status = 'paid' AND packed = 0 ORDER BY paid_at").all();
-  if (!results.length) return;
-  const weekAgo = Math.floor(t / 1000) - 7 * 86400;
-  const fresh = results.filter(o => o.paid_at > weekAgo).length;
-  const blocks = results.map(o => {
-    const c = JSON.parse(o.customer || "{}");
-    return [
-      `Order ${o.id.slice(0, 8)}${o.paid_at > weekAgo ? " (new)" : ""}, paid ${new Date(o.paid_at * 1000).toISOString().slice(0, 10)}: $${(o.total / 100).toFixed(2)}`,
-      ...itemLines(JSON.parse(o.items)), FREEBIE,
-      o.delivery === "pickup" ? `PICKUP: ${c.name} <${c.email}> ${c.phone || ""}` : `SHIP TO: ${c.name}, ${fmtAddr(c.address)} <${c.email}>`,
-    ].join("\n");
-  });
+  if (!env.DISCORD_WEBHOOK_URL) return;
+  const { results } = await env.DB.prepare("SELECT paid_at FROM orders WHERE status = 'paid' AND packed = 0").all();
   const n = results.length;
-  const text = [`${n} store order${n > 1 ? "s" : ""} to pack, ${fresh} new this week.`, "", blocks.join("\n\n"), "",
-    "Stock page and packing manifest: https://bmt-store-checkout.andrew-js-ku.workers.dev/admin"].join("\n");
-  const r = await fetch("https://api.resend.com/emails", {
+  if (!n) return;
+  const fresh = results.filter(o => o.paid_at > Math.floor(t / 1000) - 7 * 86400).length;
+  const r = await fetch(env.DISCORD_WEBHOOK_URL, {
     method: "POST",
-    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
-    body: JSON.stringify({ from: env.ALERT_FROM || "BMT Store <store@berkeley.mt>", to: env.ALERT_TO.split(","), subject: `BMT store: ${n} order${n > 1 ? "s" : ""} to pack`, text }),
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ content: `${n} store order${n > 1 ? "s" : ""} to ship (${fresh} new this week): <https://bmt-store-checkout.andrew-js-ku.workers.dev/admin>`, allowed_mentions: { parse: [] } }),
   });
-  if (!r.ok) throw new Error(`resend ${r.status}`);
+  if (!r.ok) throw new Error(`discord ${r.status}`);
 }
 
 // ---------- admin ----------
