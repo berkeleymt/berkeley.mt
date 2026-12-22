@@ -28,13 +28,13 @@ function d1() {
   };
 }
 
-let env, sessions, emails, stripeDown;
+let env, sessions, posts, stripeDown;
 beforeEach(() => {
-  env = { DB: d1(), STRIPE_API_KEY: "sk_test", ADMIN_PASSWORD: "pw", RESEND_API_KEY: "re", ALERT_TO: "a@x.com,moor@x.com" };
-  sessions = {}; emails = []; stripeDown = false;
+  env = { DB: d1(), STRIPE_API_KEY: "sk_test", ADMIN_PASSWORD: "pw", DISCORD_WEBHOOK_URL: "https://discord.com/api/webhooks/1/x" };
+  sessions = {}; posts = []; stripeDown = false;
   globalThis.fetch = async (url, init = {}) => {
     const u = new URL(url);
-    if (u.host === "api.resend.com") { emails.push(JSON.parse(init.body)); return new Response("{}"); }
+    if (u.host === "discord.com") { posts.push(JSON.parse(init.body)); return new Response("{}"); }
     if (stripeDown) return new Response(JSON.stringify({ error: { message: "down" } }), { status: 500 });
     if (init.method === "POST" && u.pathname.endsWith("/expire")) {
       const ss = sessions[u.pathname.split("/").at(-2)];
@@ -127,16 +127,22 @@ test("Stripe failure returns stock", async () => {
   assert.equal(qty("bmt-2022-sky", "L"), 4);
 });
 
-test("paid order: one alert, manifest, packing with mystery picks", async () => {
+const sunday = iso => worker.scheduled({ cron: "0 15,16 * * SUN", scheduledTime: Date.parse(iso) }, env);
+
+test("paid order: one Discord post per order, Sunday Discord post, manifest, packing with mystery picks", async () => {
   await buy([{ id: "mystery", size: "S", qty: 1 }, { id: "bmt-2024-sky", size: "S", qty: 1 }]);
   pay("cs_0");
   await worker.scheduled({}, env);
   await worker.scheduled({}, env);
   assert.deepEqual(status(), ["paid"]);
-  assert.equal(emails.length, 1);
-  assert.deepEqual(emails[0].to, ["a@x.com", "moor@x.com"]);
-  assert.match(emails[0].text, /1x Mystery Shirt \(S\) \(any design\)\n1x BMT 2024 Sky Shirt \(S\)\n\+1 freebie \(your pick\) \+ card/);
-  assert.match(emails[0].text, /SHIP TO: Ann, 1 Main, Berkeley, CA 94704/);
+  assert.equal(posts.length, 1);
+  assert.equal(posts[0].content, "New store order: 1x Mystery Shirt (S) (any design), 1x BMT 2024 Sky Shirt (S) (shipping): <https://bmt-store-checkout.andrew-js-ku.workers.dev/admin>");
+  await sunday("2030-01-06T15:00:00Z"); // 7am PST
+  assert.equal(posts.length, 1);
+  await sunday("2030-01-06T16:00:00Z"); // 8am PST
+  assert.equal(posts.length, 2);
+  assert.match(posts[1].content, /^1 store order to ship \(0 new this week\): <https:\/\/.*\/admin>$/);
+  assert.ok(posts.every(p => !/Ann|Main|ann@/.test(p.content)));
 
   const csv = await (await worker.fetch(new Request("https://w.dev/admin/manifest.csv", { headers: auth }), env)).text();
   assert.match(csv, /"Ann","ann@x.com","","ship","1 Main, Berkeley, CA 94704","1x Mystery Shirt \(S\) \(any design\); 1x BMT 2024 Sky Shirt \(S\)","\+1 freebie/);
@@ -153,12 +159,31 @@ test("paid order: one alert, manifest, packing with mystery picks", async () => 
   assert.equal(env.DB.raw.prepare("SELECT packed FROM orders").get().packed, 0);
 });
 
+test("Sunday Discord post: 8am in daylight time, new orders flagged, nothing sent once packed", async () => {
+  await sunday("2026-06-07T15:00:00Z"); // 8am PDT, no orders
+  assert.equal(posts.length, 0);
+  await buy([{ id: "bmt-2024-sky", size: "S", qty: 1 }]);
+  pay("cs_0");
+  await worker.scheduled({}, env);
+  const hour = t => Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23" }).format(t));
+  let t = Math.ceil(Date.now() / 3600e3) * 3600e3;
+  while (hour(t) !== 8) t += 3600e3;
+  assert.equal(posts.length, 1);
+  await worker.scheduled({ cron: "0 15,16 * * SUN", scheduledTime: t }, env);
+  assert.equal(posts.length, 2);
+  assert.match(posts[1].content, /^1 store order to ship \(1 new this week\)/);
+  await adminPost("/admin/pack", { id: env.DB.raw.prepare("SELECT id FROM orders").get().id });
+  await worker.scheduled({ cron: "0 15,16 * * SUN", scheduledTime: t }, env);
+  assert.equal(posts.length, 2);
+});
+
 test("territory orders keep the country on the address", async () => {
   await buy([{ id: "bmt-2024-sky", size: "S", qty: 1 }]);
   pay("cs_0");
   sessions.cs_0.collected_information.shipping_details.address = { line1: "1 Calle Sol", city: "San Juan", state: "", postal_code: "00901", country: "PR" };
   await worker.scheduled({}, env);
-  assert.match(emails[0].text, /SHIP TO: Ann, 1 Calle Sol, San Juan, 00901, PR </);
+  const page = await (await worker.fetch(new Request("https://w.dev/admin", { headers: auth }), env)).text();
+  assert.match(page, /1 Calle Sol, San Juan, 00901, PR/);
   const csv = await (await worker.fetch(new Request("https://w.dev/admin/manifest.csv", { headers: auth }), env)).text();
   assert.match(csv, /"1 Calle Sol, San Juan, 00901, PR"/);
 });
