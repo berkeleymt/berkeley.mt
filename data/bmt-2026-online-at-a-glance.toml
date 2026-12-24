@@ -14,7 +14,9 @@ event_day = "2026-12-05"
 event_starts = "08:30"
 event_label = "Live Event"
 # Set to the archive page once results are posted, e.g. "/archives/bmt-2026/".
-results = ""
+# `results_label` overrides the button text (default "Results Available").
+results = "https://contestdojo.com/"
+results_label = "Results Available on ContestDojo"
 # Calendar feed built from this file (templates/bmt-2026-online.ics).
 calendar = "/bmt-2026-online.ics"
 
