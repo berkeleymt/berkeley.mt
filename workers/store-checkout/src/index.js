@@ -11,7 +11,7 @@ const CATALOG = {
   "bmmt-2025-blackberry": shirt("BmMT 2025 Blackberry Shirt"),
   "bmt-2024-sky": shirt("BMT 2024 Sky Shirt"),
   "bmt-2024-charcoal": shirt("BMT 2024 Charcoal Shirt"),
-  "bmmt-2024-denim": shirt("BmMT 2024 Denim Shirt"),
+  "bmmt-2024-denim": shirt("BmMT 2024 Denim Blue Shirt"),
   "bmt-2023-dark-blue": shirt("BMT 2023 Dark Blue Shirt"),
   "bmt-2023-mint": shirt("BMT 2023 Mint Shirt", [...SIZES, "3XL"]),
   "bmmt-2023-purple": shirt("BmMT 2023 Purple Shirt"),
