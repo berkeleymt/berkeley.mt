@@ -76,7 +76,7 @@
         stat(esc(ev.event_label), longDay(ev.event_day)); nowTxt = evSoon || `${dur(startAt - now)} to go`; }
     else if (now < endOf(ev.event_day)) st = stat(esc(ev.event_label), "Today!");
     else st = stat(esc(ev.event_title), "Has ended. Thanks for competing!") +
-      (ev.results ? `<a class="btn reg" href="${esc(ev.results)}">Results Available</a>` : stat("Results", "Results Not Available"));
+      (ev.results ? `<a class="btn reg" href="${esc(ev.results)}">${esc(ev.results_label || "Results Available")}</a>` : stat("Results", "Results Not Available"));
 
     const up = group(dated.filter(k => !over(k)));
     const pageUrl = new URL(mode === "page" ? location.pathname : el.dataset.href, location.origin).href;

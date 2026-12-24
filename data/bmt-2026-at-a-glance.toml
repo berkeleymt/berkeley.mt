@@ -14,7 +14,9 @@ event_starts = "08:00"
 kickoff = "07:30"
 event_label = "Tournament Day"
 # Set to the archive page once results are posted, e.g. "/archives/bmt-2026/".
-results = ""
+# `results_label` overrides the button text (default "Results Available").
+results = "https://contestdojo.com/"
+results_label = "Results Available on ContestDojo"
 # Calendar feed built from this file (templates/bmt-2026.ics).
 calendar = "/bmt-2026.ics"
 # Order "What's new" with the newest row (latest `show_from`) first, then by "Until" date, closest first (default: newest `show_from` first).
