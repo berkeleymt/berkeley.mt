@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Math Tournament at Berkeley (BMT): Brand Files</title>
+<style>
+@font-face{font-family:"IBM Plex Sans Variable";font-style:normal;font-weight:200 700;src:url("/fonts/IBMPlexSansVar-Roman.woff2") format("woff2-variations")}
+@font-face{font-family:"Raleway";font-weight:700;src:url("/fonts/Raleway-Bold.ttf") format("truetype")}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#000;font-family:"IBM Plex Sans Variable",sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font-size:28px;margin:0 0 4px;color:#001253}
+.sub{margin:0 0 32px;color:#595959}
+.card{background:#fff;border:1px solid #d9d9d9;border-radius:12px;padding:24px;margin-bottom:24px}
+h2{font-size:18px;margin:0 0 4px;color:#001253}
+.meta{margin:0 0 16px;color:#595959;font-size:14px}
+.preview{border-radius:8px;padding:32px;display:flex;align-items:center;justify-content:center}
+.dark{background:linear-gradient(to bottom,#00afe6,#59bca3)}
+.preview img{max-width:100%;height:96px}
+.light{background:#f5f5f5}
+.sample{font-family:"Raleway",sans-serif;font-weight:700;font-size:44px;color:#000;text-align:center;user-select:all}
+.note{font-size:13px;color:#595959;margin:8px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.btn{display:inline-block;background:linear-gradient(to bottom,#00afe6,#59bca3);color:#fff;text-decoration:none;font:inherit;font-weight:600;font-size:15px;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+.btn:hover{background:#001253}
+.btn.secondary{background:#fff;color:#001253;border:1px solid #00afe6}
+.btn.secondary:hover{background:#f5f5f5}
+.lang{display:flex;justify-content:flex-end;margin-bottom:16px}
+.lang-btn{font:inherit;font-size:14px;font-weight:600;background:#fff;color:#001253;border:1px solid #00afe6;padding:6px 14px;cursor:pointer}
+.lang-btn:first-child{border-radius:8px 0 0 8px}
+.lang-btn:last-child{border-radius:0 8px 8px 0;border-left:0}
+.lang-btn[aria-pressed="true"]{background:#00afe6;color:#fff}
+</style>
+</head>
+<body>
+<main>
+<div class="lang"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button><button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button></div>
+<h1>Math Tournament at Berkeley (BMT): Brand Files</h1>
+<p class="sub">Download files for print and production.</p>
+
+<section class="card">
+<h2>BMT logo, all white (SVG)</h2>
+<p class="meta">File: bmt-abbv-white.svg · Vector · White logo, transparent background</p>
+<div class="preview dark"><img src="/assets/logos/bmt-abbv-white.svg" alt="BMT logo, all white"></div>
+<p class="note">Shown on the BMT blue-teal gradient for preview only. The file itself has no background.</p>
+<div class="actions"><a class="btn" href="/assets/logos/bmt-abbv-white.svg" download="bmt-abbv-white.svg" data-zh="下载标志（SVG）">Download logo (SVG)</a></div>
+</section>
+
+<section class="card">
+<h2>Font: Raleway Bold, weight 700 (TTF)</h2>
+<p class="meta">File: Raleway-Bold.ttf · SIL Open Font License</p>
+<div class="preview light"><p class="sample" id="sample">Shoutout Hummus</p></div>
+<p class="note">Preview text is set in Raleway Bold 700.</p>
+<div class="actions">
+<a class="btn" href="/fonts/Raleway-Bold.ttf" download="Raleway-Bold.ttf" data-zh="下载字体（TTF）">Download font (TTF)</a>
+<button class="btn secondary" id="copy" type="button" data-zh="复制文字">Copy text</button>
+</div>
+</section>
+</main>
+<script>
+var els=document.querySelectorAll("[data-zh]");
+els.forEach(function(e){e.dataset.en=e.textContent});
+var lang="en";
+function setLang(l){
+  lang=l;
+  els.forEach(function(e){e.textContent=e.dataset[l];e.lang=l==="zh"?"zh-Hans":"en"});
+  document.querySelectorAll(".lang-btn").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l)});
+}
+document.querySelectorAll(".lang-btn").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang)})});
+document.getElementById("copy").addEventListener("click",function(){
+  var b=this,t=document.getElementById("sample").textContent;
+  navigator.clipboard.writeText(t).then(function(){b.textContent=lang==="zh"?"已复制":"Copied";setTimeout(function(){b.textContent=b.dataset[lang]},1500)});
+});
+</script>
+</body>
+</html>
