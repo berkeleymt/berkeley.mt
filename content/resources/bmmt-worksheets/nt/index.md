@@ -4,7 +4,6 @@ date = 2025-10-07
 aliases = ["/resources/bmmt-worksheets/nt1/"]
 
 [extra.archive]
-centered = true
 
 [[extra.archive.columns]]
 label = "Problems"
