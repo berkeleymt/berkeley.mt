@@ -74,7 +74,7 @@ columns = [ [
 +++
 
 The Berkeley Math Tournament (BMT) is the largest in-person math tournament in
-the world. **Over 8,000 students a year** compete in BMT and BmMT, at UC
+the world. Over 8,000 students a year compete in BMT and BmMT, at UC
 Berkeley, online and in China, including 2,000 students on one campus at BMT
 2026.
 BMT has grown quickly: over 1,000 students came to BMT 2024, nearly 1,400 to
